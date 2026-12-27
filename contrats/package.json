@@ -1,0 +1,20 @@
+{
+  "name": "@centre/contrats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "types": "tsc --noEmit",
+    "forme:controle": "prettier --check src",
+    "controle": "npm run types && npm run forme:controle"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "~7.1.2"
+  }
+}

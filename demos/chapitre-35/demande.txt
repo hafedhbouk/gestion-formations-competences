@@ -1,0 +1,11 @@
+Application de gestion de formations : API NestJS, Prisma, PostgreSQL,
+interface React. Tables existantes : utilisateur, formation, session,
+inscription, competence, competence_acquise (apprenant, compétence,
+session, formateur, date).
+
+Besoin : en tant qu'apprenant, je veux obtenir une attestation afin de
+prouver mes compétences à un employeur.
+
+Propose une architecture : tables, routes, paquets npm, format du document
+et moyen de vérification par l'employeur. Une ligne par décision, quinze
+lignes au plus, sans code.

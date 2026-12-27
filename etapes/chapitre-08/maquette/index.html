@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formations et compétences</title>
+  <meta name="description"
+    content="Consultez le catalogue du centre et inscrivez-vous à une session.">
+  <link rel="icon" href="../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-slate-50
+  leading-relaxed text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-white px-4 py-2
+      text-sky-900 underline focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-sky-900 p-4 text-white">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html" aria-current="page"
+          class="inline-block py-1 underline focus-visible:outline-white
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 underline focus-visible:outline-white
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="../pages/inscription.html"
+          class="inline-block py-1 underline focus-visible:outline-white
+            aria-[current=page]:font-bold">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-3xl px-4 py-8">
+    <h1 class="mb-2 text-3xl leading-tight font-bold lg:text-4xl">
+      Développer ses compétences, session après session</h1>
+    <p class="mb-8">Choisissez une formation, vérifiez les places restantes et
+      inscrivez-vous. Vos compétences validées restent consultables.</p>
+
+    <section aria-labelledby="titre-catalogue">
+      <h2 id="titre-catalogue" class="mb-2 text-2xl font-bold">
+        Prochaines formations</h2>
+      <ul role="list" class="mb-4 grid gap-4">
+        <li class="@container">
+          <article class="flex h-full flex-col items-start gap-2 rounded-lg
+            border border-slate-300 bg-white p-4 @lg:flex-row
+            @lg:items-center @lg:justify-between @lg:gap-8
+            dark:border-slate-600 dark:bg-slate-800">
+            <div>
+              <h3 class="mb-2 text-xl font-bold">
+                <a href="../pages/formation-sql.html"
+                  class="text-sky-900 underline dark:text-sky-300">
+                  Analyser des données avec SQL</a>
+              </h3>
+              <p>Interroger une base, croiser des tables et vérifier
+              ses résultats.</p>
+            </div>
+            <p class="mt-auto rounded-lg border border-current px-2 py-1
+              text-sm text-slate-600 @lg:mt-0 @lg:shrink-0
+              dark:text-slate-300">14 heures, données</p>
+          </article>
+        </li>
+        <li class="@container">
+          <article class="flex h-full flex-col items-start gap-2 rounded-lg
+            border border-slate-300 bg-white p-4 @lg:flex-row
+            @lg:items-center @lg:justify-between @lg:gap-8
+            dark:border-slate-600 dark:bg-slate-800">
+            <div>
+              <h3 class="mb-2 text-xl font-bold">Construire une API avec NestJS</h3>
+              <p>Concevoir les opérations d'un serveur, les valider et
+              les tester.</p>
+            </div>
+            <p class="mt-auto rounded-lg border border-current px-2 py-1
+              text-sm text-slate-600 @lg:mt-0 @lg:shrink-0
+              dark:text-slate-300">21 heures, développement</p>
+          </article>
+        </li>
+      </ul>
+      <p><a href="catalogue.html"
+        class="text-sky-900 underline dark:text-sky-300">Voir tout le
+        catalogue</a></p>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-300 p-4 text-center text-slate-600
+    dark:border-slate-600 dark:text-slate-300">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

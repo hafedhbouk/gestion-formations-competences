@@ -1,0 +1,17 @@
+{
+  "name": "centre",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "contrats",
+    "api",
+    "interface",
+    "essais"
+  ],
+  "scripts": {
+    "api": "npm run start:dev -w api",
+    "interface": "npm run dev -w interface",
+    "types": "npm run types --workspaces",
+    "test": "npm test -w api -w interface && npm run test:e2e -w api"
+  }
+}

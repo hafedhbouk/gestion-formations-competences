@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue | Formations et compétences</title>
+</head>
+<body>
+  <main>
+    <h1>Catalogue des formations</h1>
+    <search>
+      <form action="catalogue.html" method="get">
+        <p>
+          <label for="mot">Mot recherché</label>
+          <input type="search" id="mot" name="mot" maxlength="80">
+        </p>
+        <p>
+          <label for="domaine">Domaine</label>
+          <select id="domaine" name="domaine">
+            <option value="">Tous</option>
+            <option value="donnees">Données</option>
+            <option value="developpement">Développement</option>
+          </select>
+        </p>
+        <p>
+          <label for="duree">Durée maximale, en heures</label>
+          <input type="number" id="duree" name="duree" min="1" step="1">
+        </p>
+        <p><button type="submit">Filtrer</button></p>
+      </form>
+    </search>
+    <section aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats">Résultats</h2>
+      <p>Aucune formation ne correspond à ces critères.
+        <a href="catalogue.html">Afficher tout le catalogue</a></p>
+    </section>
+  </main>
+</body>
+</html>

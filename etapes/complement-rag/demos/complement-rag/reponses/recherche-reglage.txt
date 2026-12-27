@@ -1,0 +1,19 @@
+0.374  rang 1  Je serai malade demain, qui dois-je avertir ?
+0.340  rang 1  Où puis-je garer ma voiture ?
+0.353  rang 1  Est-ce que je peux réchauffer mon plat sur place ?
+0.331  rang 1  Comment avoir le wifi ?
+0.363  rang absent  Il n'y a plus de place, que faire ?
+0.297  rang 1  Mon PC est-il assez puissant pour suivre la formation ?
+0.326  rang 1  Comment prouver mes acquis à mon patron ?
+0.298  rang 2  Je me déplace en fauteuil, puis-je venir ?
+0.191  rang 1  À quelle heure ferme l'accueil le midi ?
+0.212  rang 1  Que faut-il montrer pour entrer chez le partenaire ?
+0.361  sans  Quel est le prix de la formation SQL ?
+0.284  sans  Le centre propose-t-il un logement ?
+0.329  sans  Quel est le numéro de téléphone du directeur ?
+0.355  sans  Peut-on venir avec son chien ?
+0.491  sans  Quelle est la capitale du Portugal ?
+0.335  sans  Les formations sont-elles possibles à distance ?
+Premier : 8 sur 10
+Parmi quatre : 9 sur 10
+Arrêtées par le seuil : 1 sur 6

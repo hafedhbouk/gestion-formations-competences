@@ -1,0 +1,2060 @@
+{
+  "formatVersion": 1,
+  "targetFamily": "sql",
+  "target": "postgres",
+  "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
+  "roots": {
+    "attestation": {
+      "model": "Attestation",
+      "namespace": "public"
+    },
+    "competence": {
+      "model": "Competence",
+      "namespace": "public"
+    },
+    "competence_acquise": {
+      "model": "CompetenceAcquise",
+      "namespace": "public"
+    },
+    "competence_visee": {
+      "model": "CompetenceVisee",
+      "namespace": "public"
+    },
+    "formation": {
+      "model": "Formation",
+      "namespace": "public"
+    },
+    "inscription": {
+      "model": "Inscription",
+      "namespace": "public"
+    },
+    "jeton_renouvellement": {
+      "model": "JetonRenouvellement",
+      "namespace": "public"
+    },
+    "ligne_attestation": {
+      "model": "LigneAttestation",
+      "namespace": "public"
+    },
+    "mot_de_passe": {
+      "model": "MotDePasse",
+      "namespace": "public"
+    },
+    "session": {
+      "model": "Session",
+      "namespace": "public"
+    },
+    "utilisateur": {
+      "model": "Utilisateur",
+      "namespace": "public"
+    }
+  },
+  "domain": {
+    "namespaces": {
+      "public": {
+        "enum": {
+          "Domaine": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Conception",
+                "value": "conception"
+              },
+              {
+                "name": "Developpement",
+                "value": "developpement"
+              },
+              {
+                "name": "Donnees",
+                "value": "donnees"
+              },
+              {
+                "name": "Reseaux",
+                "value": "reseaux"
+              }
+            ]
+          },
+          "Role": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Apprenant",
+                "value": "apprenant"
+              },
+              {
+                "name": "Formateur",
+                "value": "formateur"
+              },
+              {
+                "name": "Responsable",
+                "value": "responsable"
+              },
+              {
+                "name": "Administrateur",
+                "value": "administrateur"
+              }
+            ]
+          },
+          "Statut": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Active",
+                "value": "active"
+              },
+              {
+                "name": "EnAttente",
+                "value": "en_attente"
+              },
+              {
+                "name": "Annulee",
+                "value": "annulee"
+              }
+            ]
+          }
+        },
+        "models": {
+          "Attestation": {
+            "fields": {
+              "apprenantId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "code": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "debut": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "emiseLe": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "fin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "formation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "nom": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sessionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "apprenant": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["apprenantId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              },
+              "lignes": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["code"],
+                  "targetFields": ["code"]
+                },
+                "to": {
+                  "model": "LigneAttestation",
+                  "namespace": "public"
+                }
+              },
+              "session": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["sessionId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Session",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "apprenantId": {
+                  "column": "apprenant_id"
+                },
+                "code": {
+                  "column": "code"
+                },
+                "debut": {
+                  "column": "debut"
+                },
+                "emiseLe": {
+                  "column": "emise_le"
+                },
+                "fin": {
+                  "column": "fin"
+                },
+                "formation": {
+                  "column": "formation"
+                },
+                "nom": {
+                  "column": "nom"
+                },
+                "sessionId": {
+                  "column": "session_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "attestation"
+            }
+          },
+          "Competence": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "libelle": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "acquises": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["competenceId"]
+                },
+                "to": {
+                  "model": "CompetenceAcquise",
+                  "namespace": "public"
+                }
+              },
+              "attestees": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["competenceId"]
+                },
+                "to": {
+                  "model": "LigneAttestation",
+                  "namespace": "public"
+                }
+              },
+              "visees": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["competenceId"]
+                },
+                "to": {
+                  "model": "CompetenceVisee",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "id"
+                },
+                "libelle": {
+                  "column": "libelle"
+                }
+              },
+              "namespaceId": "public",
+              "table": "competence"
+            }
+          },
+          "CompetenceAcquise": {
+            "fields": {
+              "apprenantId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "competenceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "formateurId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sessionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "valideeLe": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "apprenant": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["apprenantId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              },
+              "competence": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["competenceId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Competence",
+                  "namespace": "public"
+                }
+              },
+              "formateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["formateurId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              },
+              "session": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["sessionId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Session",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "apprenantId": {
+                  "column": "apprenant_id"
+                },
+                "competenceId": {
+                  "column": "competence_id"
+                },
+                "formateurId": {
+                  "column": "formateur_id"
+                },
+                "sessionId": {
+                  "column": "session_id"
+                },
+                "valideeLe": {
+                  "column": "validee_le"
+                }
+              },
+              "namespaceId": "public",
+              "table": "competence_acquise"
+            }
+          },
+          "CompetenceVisee": {
+            "fields": {
+              "competenceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "formationId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "competence": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["competenceId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Competence",
+                  "namespace": "public"
+                }
+              },
+              "formation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["formationId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Formation",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "competenceId": {
+                  "column": "competence_id"
+                },
+                "formationId": {
+                  "column": "formation_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "competence_visee"
+            }
+          },
+          "Formation": {
+            "fields": {
+              "domaine": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Domaine",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "dureeHeures": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "presentation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "titre": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "sessions": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["formationId"]
+                },
+                "to": {
+                  "model": "Session",
+                  "namespace": "public"
+                }
+              },
+              "visees": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["formationId"]
+                },
+                "to": {
+                  "model": "CompetenceVisee",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "domaine": {
+                  "column": "domaine"
+                },
+                "dureeHeures": {
+                  "column": "duree_heures"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "presentation": {
+                  "column": "presentation"
+                },
+                "titre": {
+                  "column": "titre"
+                }
+              },
+              "namespaceId": "public",
+              "table": "formation"
+            }
+          },
+          "Inscription": {
+            "fields": {
+              "annuleeLe": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "apprenantId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "inscriteLe": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "sessionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "statut": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Statut",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "apprenant": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["apprenantId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              },
+              "session": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["sessionId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Session",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "annuleeLe": {
+                  "column": "annulee_le"
+                },
+                "apprenantId": {
+                  "column": "apprenant_id"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "inscriteLe": {
+                  "column": "inscrite_le"
+                },
+                "sessionId": {
+                  "column": "session_id"
+                },
+                "statut": {
+                  "column": "statut"
+                }
+              },
+              "namespaceId": "public",
+              "table": "inscription"
+            }
+          },
+          "JetonRenouvellement": {
+            "fields": {
+              "empreinte": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "expireLe": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "famille": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "utilisateurId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "utiliseLe": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["utilisateurId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "empreinte": {
+                  "column": "empreinte"
+                },
+                "expireLe": {
+                  "column": "expire_le"
+                },
+                "famille": {
+                  "column": "famille"
+                },
+                "utilisateurId": {
+                  "column": "utilisateur_id"
+                },
+                "utiliseLe": {
+                  "column": "utilise_le"
+                }
+              },
+              "namespaceId": "public",
+              "table": "jeton_renouvellement"
+            }
+          },
+          "LigneAttestation": {
+            "fields": {
+              "code": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "competenceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "formateur": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "libelle": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "valideeLe": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "attestation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["code"],
+                  "targetFields": ["code"]
+                },
+                "to": {
+                  "model": "Attestation",
+                  "namespace": "public"
+                }
+              },
+              "competence": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["competenceId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Competence",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "code": {
+                  "column": "code"
+                },
+                "competenceId": {
+                  "column": "competence_id"
+                },
+                "formateur": {
+                  "column": "formateur"
+                },
+                "libelle": {
+                  "column": "libelle"
+                },
+                "valideeLe": {
+                  "column": "validee_le"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ligne_attestation"
+            }
+          },
+          "MotDePasse": {
+            "fields": {
+              "empreinte": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "utilisateurId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["utilisateurId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "empreinte": {
+                  "column": "empreinte"
+                },
+                "utilisateurId": {
+                  "column": "utilisateur_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "mot_de_passe"
+            }
+          },
+          "Session": {
+            "fields": {
+              "capacite": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "debut": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "fin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "formateurId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "formationId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "attestations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["sessionId"]
+                },
+                "to": {
+                  "model": "Attestation",
+                  "namespace": "public"
+                }
+              },
+              "formateur": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": ["formateurId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              },
+              "formation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": ["formationId"],
+                  "targetFields": ["id"]
+                },
+                "to": {
+                  "model": "Formation",
+                  "namespace": "public"
+                }
+              },
+              "inscriptions": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["sessionId"]
+                },
+                "to": {
+                  "model": "Inscription",
+                  "namespace": "public"
+                }
+              },
+              "validations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["sessionId"]
+                },
+                "to": {
+                  "model": "CompetenceAcquise",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "capacite": {
+                  "column": "capacite"
+                },
+                "debut": {
+                  "column": "debut"
+                },
+                "fin": {
+                  "column": "fin"
+                },
+                "formateurId": {
+                  "column": "formateur_id"
+                },
+                "formationId": {
+                  "column": "formation_id"
+                },
+                "id": {
+                  "column": "id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "session"
+            }
+          },
+          "Utilisateur": {
+            "fields": {
+              "courriel": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "nom": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Role",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "acquises": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["apprenantId"]
+                },
+                "to": {
+                  "model": "CompetenceAcquise",
+                  "namespace": "public"
+                }
+              },
+              "attestations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["apprenantId"]
+                },
+                "to": {
+                  "model": "Attestation",
+                  "namespace": "public"
+                }
+              },
+              "inscriptions": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["apprenantId"]
+                },
+                "to": {
+                  "model": "Inscription",
+                  "namespace": "public"
+                }
+              },
+              "jetons": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["utilisateurId"]
+                },
+                "to": {
+                  "model": "JetonRenouvellement",
+                  "namespace": "public"
+                }
+              },
+              "motDePasse": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["utilisateurId"]
+                },
+                "to": {
+                  "model": "MotDePasse",
+                  "namespace": "public"
+                }
+              },
+              "sessions": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["formateurId"]
+                },
+                "to": {
+                  "model": "Session",
+                  "namespace": "public"
+                }
+              },
+              "validees": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": ["id"],
+                  "targetFields": ["formateurId"]
+                },
+                "to": {
+                  "model": "CompetenceAcquise",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "courriel": {
+                  "column": "courriel"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "nom": {
+                  "column": "nom"
+                },
+                "role": {
+                  "column": "role"
+                }
+              },
+              "namespaceId": "public",
+              "table": "utilisateur"
+            }
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "namespaces": {
+      "public": {
+        "entries": {
+          "table": {
+            "attestation": {
+              "columns": {
+                "apprenant_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "code": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "debut": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "emise_le": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "fin": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "formation": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "nom": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "session_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "attestation_apprenant_id_idx_9c01fe8c"
+                  },
+                  "source": {
+                    "columns": ["apprenant_id"],
+                    "namespaceId": "public",
+                    "tableName": "attestation"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "attestation_session_id_idx_00ba47bf"
+                  },
+                  "source": {
+                    "columns": ["session_id"],
+                    "namespaceId": "public",
+                    "tableName": "attestation"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "session"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["apprenant_id"],
+                  "name": "attestation_apprenant_id_idx_9c01fe8c",
+                  "prefix": "attestation_apprenant_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["session_id", "apprenant_id"],
+                  "name": "attestation_session_id_apprenant_id_idx_02ca4541",
+                  "prefix": "attestation_session_id_apprenant_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["session_id"],
+                  "name": "attestation_session_id_idx_00ba47bf",
+                  "prefix": "attestation_session_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["code"]
+              },
+              "uniques": []
+            },
+            "competence": {
+              "columns": {
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "libelle": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": ["id"]
+              },
+              "uniques": [
+                {
+                  "columns": ["libelle"]
+                }
+              ]
+            },
+            "competence_acquise": {
+              "columns": {
+                "apprenant_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "competence_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "formateur_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "session_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "validee_le": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "competence_acquise_apprenant_id_idx_9c01fe8c"
+                  },
+                  "source": {
+                    "columns": ["apprenant_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_acquise"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "competence_acquise_competence_id_idx_22ac137e"
+                  },
+                  "source": {
+                    "columns": ["competence_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_acquise"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "competence"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "competence_acquise_formateur_id_idx_4151ed11"
+                  },
+                  "source": {
+                    "columns": ["formateur_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_acquise"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "competence_acquise_session_id_idx_00ba47bf"
+                  },
+                  "source": {
+                    "columns": ["session_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_acquise"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "session"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["apprenant_id"],
+                  "name": "competence_acquise_apprenant_id_idx_9c01fe8c",
+                  "prefix": "competence_acquise_apprenant_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["competence_id"],
+                  "name": "competence_acquise_competence_id_idx_22ac137e",
+                  "prefix": "competence_acquise_competence_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["formateur_id"],
+                  "name": "competence_acquise_formateur_id_idx_4151ed11",
+                  "prefix": "competence_acquise_formateur_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["session_id"],
+                  "name": "competence_acquise_session_id_idx_00ba47bf",
+                  "prefix": "competence_acquise_session_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["apprenant_id", "competence_id"]
+              },
+              "uniques": []
+            },
+            "competence_visee": {
+              "columns": {
+                "competence_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "formation_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "competence_visee_competence_id_idx_22ac137e"
+                  },
+                  "source": {
+                    "columns": ["competence_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_visee"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "competence"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "competence_visee_formation_id_idx_322aa5ab"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": ["formation_id"],
+                    "namespaceId": "public",
+                    "tableName": "competence_visee"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "formation"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["competence_id"],
+                  "name": "competence_visee_competence_id_idx_22ac137e",
+                  "prefix": "competence_visee_competence_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["formation_id"],
+                  "name": "competence_visee_formation_id_idx_322aa5ab",
+                  "prefix": "competence_visee_formation_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["formation_id", "competence_id"]
+              },
+              "uniques": []
+            },
+            "formation": {
+              "checks": [
+                {
+                  "expression": "duree_heures > 0",
+                  "name": "duree_positive_505db74e",
+                  "prefix": "duree_positive"
+                },
+                {
+                  "expression": "\"domaine\" IN ('conception', 'developpement', 'donnees', 'reseaux')",
+                  "name": "formation_domaine_check_eebf91af",
+                  "prefix": "formation_domaine_check"
+                }
+              ],
+              "columns": {
+                "domaine": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Domaine",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "duree_heures": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "presentation": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "titre": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": ["id"]
+              },
+              "uniques": [
+                {
+                  "columns": ["titre"]
+                }
+              ]
+            },
+            "inscription": {
+              "checks": [
+                {
+                  "expression": "(statut = 'annulee') = (annulee_le IS NOT NULL)",
+                  "name": "date_si_annulee_8af1ffd4",
+                  "prefix": "date_si_annulee"
+                },
+                {
+                  "expression": "\"statut\" IN ('active', 'en_attente', 'annulee')",
+                  "name": "inscription_statut_check_edd8253a",
+                  "prefix": "inscription_statut_check"
+                }
+              ],
+              "columns": {
+                "annulee_le": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "apprenant_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "inscrite_le": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "session_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "statut": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "active"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Statut",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "inscription_apprenant_id_idx_9c01fe8c"
+                  },
+                  "source": {
+                    "columns": ["apprenant_id"],
+                    "namespaceId": "public",
+                    "tableName": "inscription"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "inscription_session_id_idx_00ba47bf"
+                  },
+                  "source": {
+                    "columns": ["session_id"],
+                    "namespaceId": "public",
+                    "tableName": "inscription"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "session"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["apprenant_id"],
+                  "name": "inscription_apprenant_id_idx_9c01fe8c",
+                  "prefix": "inscription_apprenant_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["session_id", "apprenant_id"],
+                  "name": "inscription_en_cours_unique_9e260fb0",
+                  "prefix": "inscription_en_cours_unique",
+                  "unique": true,
+                  "where": "statut <> 'annulee'"
+                },
+                {
+                  "columns": ["session_id"],
+                  "name": "inscription_session_id_idx_00ba47bf",
+                  "prefix": "inscription_session_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["id"]
+              },
+              "uniques": []
+            },
+            "jeton_renouvellement": {
+              "columns": {
+                "empreinte": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "expire_le": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "famille": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "utilisateur_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "utilise_le": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "jeton_renouvellement_utilisateur_id_idx_afedb02c"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": ["utilisateur_id"],
+                    "namespaceId": "public",
+                    "tableName": "jeton_renouvellement"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["famille"],
+                  "name": "jeton_renouvellement_famille_idx_8161c737",
+                  "prefix": "jeton_renouvellement_famille_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["utilisateur_id"],
+                  "name": "jeton_renouvellement_utilisateur_id_idx_afedb02c",
+                  "prefix": "jeton_renouvellement_utilisateur_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["empreinte"]
+              },
+              "uniques": []
+            },
+            "ligne_attestation": {
+              "columns": {
+                "code": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "competence_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "formateur": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "libelle": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "validee_le": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ligne_attestation_code_idx_8e43b86b"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": ["code"],
+                    "namespaceId": "public",
+                    "tableName": "ligne_attestation"
+                  },
+                  "target": {
+                    "columns": ["code"],
+                    "namespaceId": "public",
+                    "tableName": "attestation"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "ligne_attestation_competence_id_idx_22ac137e"
+                  },
+                  "source": {
+                    "columns": ["competence_id"],
+                    "namespaceId": "public",
+                    "tableName": "ligne_attestation"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "competence"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["code"],
+                  "name": "ligne_attestation_code_idx_8e43b86b",
+                  "prefix": "ligne_attestation_code_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["competence_id"],
+                  "name": "ligne_attestation_competence_id_idx_22ac137e",
+                  "prefix": "ligne_attestation_competence_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["code", "competence_id"]
+              },
+              "uniques": []
+            },
+            "mot_de_passe": {
+              "columns": {
+                "empreinte": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "utilisateur_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": ["utilisateur_id"],
+                    "namespaceId": "public",
+                    "tableName": "mot_de_passe"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": ["utilisateur_id"]
+              },
+              "uniques": []
+            },
+            "session": {
+              "checks": [
+                {
+                  "expression": "capacite >= 1",
+                  "name": "capacite_minimale_ec7647cc",
+                  "prefix": "capacite_minimale"
+                },
+                {
+                  "expression": "fin >= debut",
+                  "name": "dates_dans_l_ordre_a3cfdd14",
+                  "prefix": "dates_dans_l_ordre"
+                }
+              ],
+              "columns": {
+                "capacite": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "debut": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "fin": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "formateur_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "formation_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "session_formateur_id_idx_4151ed11"
+                  },
+                  "source": {
+                    "columns": ["formateur_id"],
+                    "namespaceId": "public",
+                    "tableName": "session"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "session_formation_id_idx_322aa5ab"
+                  },
+                  "source": {
+                    "columns": ["formation_id"],
+                    "namespaceId": "public",
+                    "tableName": "session"
+                  },
+                  "target": {
+                    "columns": ["id"],
+                    "namespaceId": "public",
+                    "tableName": "formation"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": ["formateur_id"],
+                  "name": "session_formateur_id_idx_4151ed11",
+                  "prefix": "session_formateur_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": ["formation_id"],
+                  "name": "session_formation_id_idx_322aa5ab",
+                  "prefix": "session_formation_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": ["id"]
+              },
+              "uniques": []
+            },
+            "utilisateur": {
+              "checks": [
+                {
+                  "expression": "courriel = lower(courriel)",
+                  "name": "courriel_minuscule_5e4deb23",
+                  "prefix": "courriel_minuscule"
+                },
+                {
+                  "expression": "\"role\" IN ('apprenant', 'formateur', 'responsable', 'administrateur')",
+                  "name": "utilisateur_role_check_64da78da",
+                  "prefix": "utilisateur_role_check"
+                }
+              ],
+              "columns": {
+                "courriel": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "nom": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "apprenant"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Role",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": ["id"]
+              },
+              "uniques": [
+                {
+                  "columns": ["courriel"]
+                }
+              ]
+            }
+          },
+          "valueSet": {
+            "Domaine": {
+              "kind": "valueSet",
+              "values": ["conception", "developpement", "donnees", "reseaux"]
+            },
+            "Role": {
+              "kind": "valueSet",
+              "values": [
+                "apprenant",
+                "formateur",
+                "responsable",
+                "administrateur"
+              ]
+            },
+            "Statut": {
+              "kind": "valueSet",
+              "values": ["active", "en_attente", "annulee"]
+            }
+          }
+        },
+        "id": "public",
+        "kind": "postgres-schema"
+      }
+    },
+    "storageHash": "e508c806ffac40dc463338707767bdc5bcc51e8c7b22c56422ddba935c0c1c51"
+  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.fullJoin",
+    "db.indexNullsOrder",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.rightJoin",
+    "db.scalarList"
+  ],
+  "extensions": {},
+  "meta": {},
+  "_generated": {
+    "warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+    "message": "This file is automatically generated by \"prisma contract emit\".",
+    "regenerate": "To regenerate, run: prisma contract emit"
+  }
+}

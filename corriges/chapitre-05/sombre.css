@@ -1,0 +1,33 @@
+/* À charger après css/style.css. */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --couleur-sur-principale: #ffffff;
+    --couleur-entete: #1f4e79;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --couleur-texte: #e4e7eb;
+      --couleur-texte-doux: #b8c2cc;
+      --couleur-fond: #1f2933;
+      --couleur-surface: #27333f;
+      --couleur-principale: #9cc4ea;
+      --couleur-principale-foncee: #c3dcf3;
+      --couleur-sur-principale: #102a43;
+      --couleur-accent: #ffb59e;
+      --couleur-bordure: #52606d;
+      --couleur-champ: #9aa5b1;
+    }
+  }
+}
+
+@layer composants {
+  .entete {
+    background-color: var(--couleur-entete);
+  }
+
+  .bouton {
+    color: var(--couleur-sur-principale);
+  }
+}

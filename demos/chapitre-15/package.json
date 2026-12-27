@@ -1,0 +1,22 @@
+{
+  "name": "essais-chapitre-15",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4015",
+    "types": "tsc --noEmit",
+    "erreurs": "tsc -p erreurs",
+    "erreurs:syntaxe": "tsc -p erreurs/syntaxe"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

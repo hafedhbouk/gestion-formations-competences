@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>États d'un formulaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <main class="mx-auto max-w-md p-4">
+    <h1 class="mb-4 text-3xl font-bold">Être prévenu</h1>
+    <form method="post" action="/avis">
+      <label for="courriel" class="block font-semibold">Adresse
+        électronique</label>
+      <input type="email" id="courriel" name="courriel" required
+        autocomplete="email" aria-describedby="erreur-courriel"
+        class="peer block w-full rounded-lg border border-slate-500 bg-white
+          p-2 user-invalid:border-red-700">
+      <p id="erreur-courriel" class="hidden text-red-700
+        peer-user-invalid:block">Indiquez une adresse comme
+        nom@domaine.example.</p>
+      <button class="mt-4 rounded-lg bg-sky-900 px-5 py-3 font-semibold
+        text-white hover:bg-sky-950 focus-visible:outline-3
+        focus-visible:outline-offset-2 focus-visible:outline-orange-700
+        disabled:bg-slate-500 motion-safe:transition-colors">
+        Me prévenir</button>
+    </form>
+  </main>
+</body>
+</html>

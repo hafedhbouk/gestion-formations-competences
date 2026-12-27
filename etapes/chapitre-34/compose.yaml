@@ -1,0 +1,84 @@
+name: centre
+
+services:
+  bd:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: centre
+      POSTGRES_PASSWORD: ${BD_MOT_DE_PASSE:?obligatoire}
+      POSTGRES_DB: centre
+      POSTGRES_INITDB_ARGS: --locale-provider=icu --icu-locale=fr
+    volumes:
+      - donnees:/var/lib/postgresql
+    networks: [interne]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, centre, -d, centre]
+      interval: 5s
+      retries: 12
+
+  # Sur demande : docker compose run --rm migration
+  migration:
+    image: ${REGISTRE:-local}/centre-migration:${VERSION:-dev}
+    profiles: [outils]
+    environment: &acces
+      DATABASE_URL: postgres://centre:${BD_MOT_DE_PASSE}@bd:5432/centre
+      JETON_SECRET: ${JETON_SECRET:?obligatoire}
+    depends_on:
+      bd: { condition: service_healthy }
+    networks: [interne]
+
+  api:
+    image: ${REGISTRE:-local}/centre-api:${VERSION:-dev}
+    environment:
+      <<: *acces
+      PORT: 3000
+      RELAIS: 1
+      CONNEXIONS_PAR_MINUTE: ${CONNEXIONS_PAR_MINUTE:-5}
+      REQUETES_PAR_MINUTE: ${REQUETES_PAR_MINUTE:-100}
+      # Facultatif : sans adresse, l'application se passe de modèle.
+      MODELE_URL: ${MODELE_URL:-}
+      MODELE_CLE: ${MODELE_CLE:-}
+      MODELE_NOM: ${MODELE_NOM:-ai/qwen2.5:7B-Q4_K_M}
+      MODELE_DELAI_MS: ${MODELE_DELAI_MS:-60000}
+      PROPOSITIONS_PAR_HEURE: ${PROPOSITIONS_PAR_HEURE:-20}
+    depends_on:
+      bd: { condition: service_healthy }
+    networks: [interne, public]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/api/sante/prete')
+          .then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))
+      interval: 10s
+      start_period: 30s
+      start_interval: 1s
+
+  interface:
+    image: ${REGISTRE:-local}/centre-interface:${VERSION:-dev}
+    ports: ["127.0.0.1:${PORT_PUBLIC:-8080}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [public]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    healthcheck:
+      test: [CMD, wget, -qO-, http://127.0.0.1:8081/]
+      interval: 10s
+      start_period: 15s
+      start_interval: 1s
+
+networks:
+  public:
+  # Aucune sortie vers Internet depuis ce réseau.
+  interne:
+    internal: true
+
+volumes:
+  donnees:

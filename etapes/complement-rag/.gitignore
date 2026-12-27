@@ -1,0 +1,20 @@
+# Dépendances et fichiers produits
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+
+# Configuration locale et secrets
+.env
+
+# Journaux
+*.log
+
+# Feuilles produites par Tailwind CSS
+maquette/css/
+maquette/essais/style.css
+corriges/chapitre-08/style.css
+corriges/chapitre-09/style.css
+demos/chapitre-09/origine.css
+demos/chapitre-09/projet.css

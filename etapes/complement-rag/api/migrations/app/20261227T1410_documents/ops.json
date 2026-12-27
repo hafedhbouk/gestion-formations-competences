@@ -1,0 +1,96 @@
+[
+  {
+    "id": "extension.vector",
+    "label": "Create extension \"vector\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "dependency",
+        "name": "vector"
+      }
+    },
+    "precheck": [
+      {
+        "description": "verify extension \"vector\" is not installed",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_extension\" WHERE \"extname\" = $1) AS \"result\"",
+        "params": [
+          "vector"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "extension \"vector\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create extension \"vector\"",
+        "sql": "CREATE EXTENSION IF NOT EXISTS \"vector\" WITH SCHEMA \"public\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "confirm extension \"vector\" is installed",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_extension\" WHERE \"extname\" = $1) AS \"result\"",
+        "params": [
+          "vector"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "extension \"vector\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.passage",
+    "label": "Create table \"passage\"",
+    "summary": "Creates table \"passage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "passage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"passage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"passage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"passage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"passage\"",
+        "sql": "CREATE TABLE \"public\".\"passage\" (\n  \"ancre\" text NOT NULL,\n  \"audience\" text NOT NULL,\n  \"document_id\" text NOT NULL,\n  \"modele\" text NOT NULL,\n  \"rang\" int4 NOT NULL,\n  \"rubrique\" text NOT NULL,\n  \"texte\" text NOT NULL,\n  \"titre\" text NOT NULL,\n  \"vecteur\" vector(768) NOT NULL,\n  PRIMARY KEY (\"document_id\", \"ancre\"),\n  CONSTRAINT \"passage_audience_check_4b3bd80f\" CHECK (\"audience\" IN ('tous', 'equipe'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"passage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"passage\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"passage\""
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+vecteurs  texte  fusion
+    1       1       1   Mon bus a eu du retard, puis-je entrer en cours ?
+    1       1       1   J'ai fait tomber le portable du centre, que dois-je faire ?
+    1       3       1   Par où sortir en cas de feu ?
+    -       3       6   Ma fille doit pouvoir me joindre pendant le cours, est-ce permis ?
+    1       1       1   Jusqu'à quand puis-je me désister ?
+    1       -       1   Je débute, comment savoir si ce cours est pour moi ?
+    1       1       1   Combien de caractères pour le mot de passe ?
+    1       1       1   Puis-je m'inscrire à une session déjà commencée ?
+    1       1       1   Combien coûte le repas chez le partenaire ?
+    1       2       1   Peut-on discuter dans le couloir chez le partenaire ?
+vecteurs : premier 9, parmi quatre 9
+texte : premier 6, parmi quatre 9
+fusion : premier 9, parmi quatre 9

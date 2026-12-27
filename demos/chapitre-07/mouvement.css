@@ -1,0 +1,27 @@
+.mobile {
+  width: 12rem;
+  padding: 1rem;
+  background-color: #e4e7eb;
+}
+
+@keyframes par-marge {
+  to {
+    margin-inline-start: 20rem;
+  }
+}
+
+@keyframes par-transformation {
+  to {
+    transform: translateX(20rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #marge:hover {
+    animation: par-marge 1s ease-in-out 2 alternate;
+  }
+
+  #transformation:hover {
+    animation: par-transformation 1s ease-in-out 2 alternate;
+  }
+}

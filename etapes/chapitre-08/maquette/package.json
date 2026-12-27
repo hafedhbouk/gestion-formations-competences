@@ -1,0 +1,15 @@
+{
+  "name": "maquette-formations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "style": "tailwindcss -i src/entree.css -o css/style.css --minify",
+    "suivi": "tailwindcss -i src/entree.css -o css/style.css --watch",
+    "essais": "tailwindcss -i essais/entree.css -o essais/style.css",
+    "corriges": "tailwindcss -i ../corriges/chapitre-08/entree.css -o ../corriges/chapitre-08/style.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

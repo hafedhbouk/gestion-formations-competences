@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord du responsable</title>
+  <link rel="stylesheet" href="tableau-de-bord.css">
+</head>
+<body>
+  <main>
+    <h1>Tableau de bord</h1>
+    <dl class="chiffres">
+      <div><dt>Sessions ouvertes</dt><dd>8</dd></div>
+      <div><dt>Inscriptions actives</dt><dd>96</dd></div>
+      <div><dt>Places restantes</dt><dd>24</dd></div>
+      <div><dt>Compétences validées</dt><dd>41</dd></div>
+    </dl>
+    <div class="panneaux">
+      <section class="sessions" aria-labelledby="t-sessions">
+        <h2 id="t-sessions">Prochaines sessions</h2>
+        <div class="defilement" role="region" aria-label="Tableau des sessions" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Formation</th><th scope="col">Début</th>
+                <th scope="col">Formateur</th><th scope="col">Inscrits</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Analyser des données avec SQL</th>
+                <td>12 avril 2027</td><td>À désigner</td><td>7 sur 12</td></tr>
+              <tr><th scope="row">Versionner un projet avec Git</th>
+                <td>3 mai 2027</td><td>À désigner</td><td>12 sur 12</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="alertes" aria-labelledby="t-alertes">
+        <h2 id="t-alertes">À traiter</h2>
+        <ul><li>Une session est complète.</li>
+          <li>Deux sessions n'ont pas de formateur.</li></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.une {
+  display: grid;
+  grid-template-areas:
+    "principale"
+    "haut"
+    "bas"
+    "bandeau";
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+
+  > * {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid #7b8794;
+  }
+}
+
+.principale {
+  grid-area: principale;
+}
+
+.haut {
+  grid-area: haut;
+}
+
+.bas {
+  grid-area: bas;
+}
+
+.bandeau {
+  grid-area: bandeau;
+}
+
+@media (width >= 48rem) {
+  .une {
+    grid-template-areas:
+      "principale haut"
+      "principale bas"
+      "bandeau    bandeau";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

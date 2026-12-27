@@ -1,0 +1,10 @@
+#contenu a {
+  color: #1f4e79;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75em 1.25em;
+  background-color: #1f4e79;
+  color: #ffffff !important;
+}

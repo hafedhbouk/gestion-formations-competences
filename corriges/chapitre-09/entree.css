@@ -1,0 +1,11 @@
+@import "../../maquette/node_modules/tailwindcss/index.css" source(none);
+@source "./*.html";
+@import "../../maquette/src/theme.css";
+@import "../../maquette/src/composants.css" layer(components);
+@import "./partenaire.css";
+
+@layer components {
+  .etiquette-reportee {
+    @apply border-dashed text-texte;
+  }
+}

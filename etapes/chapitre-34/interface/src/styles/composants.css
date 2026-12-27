@@ -1,0 +1,77 @@
+.bouton {
+  @apply inline-block cursor-pointer rounded-lg border border-transparent
+    bg-principale px-5 py-3 text-center font-semibold text-sur-principale
+    no-underline hover:bg-principale-forte motion-safe:transition-colors;
+
+  &[aria-disabled='true'] {
+    @apply cursor-progress;
+  }
+
+  &:disabled {
+    @apply cursor-not-allowed border-contour bg-surface text-texte-doux;
+  }
+}
+
+.bouton-secondaire {
+  @apply border-principale bg-surface text-principale
+    hover:bg-principale hover:text-sur-principale;
+}
+
+.champ {
+  @apply block w-full rounded-lg border border-contour bg-surface p-2
+    text-texte;
+
+  &[aria-invalid='true'] {
+    @apply border-2 border-accent;
+  }
+}
+
+.libelle {
+  @apply block font-semibold;
+}
+
+.aide {
+  @apply text-sm text-texte-doux;
+}
+
+.erreur {
+  @apply text-sm font-semibold text-accent;
+}
+
+.carte {
+  @apply rounded-lg border border-bordure bg-surface p-4;
+}
+
+.etiquette {
+  @apply inline-block rounded-lg border border-current px-2 py-1 text-sm
+    text-texte-doux;
+}
+
+.etiquette-ouverte {
+  @apply text-succes;
+}
+
+.etiquette-complete {
+  @apply text-accent;
+}
+
+.tableau {
+  @apply w-full border-collapse;
+
+  caption {
+    @apply mb-2 text-start font-bold;
+  }
+
+  th,
+  td {
+    @apply border-b border-bordure p-2 text-start;
+  }
+}
+
+.titre-page {
+  @apply mb-2 text-3xl leading-tight font-bold lg:text-4xl;
+}
+
+.titre-section {
+  @apply mb-2 text-2xl font-bold;
+}

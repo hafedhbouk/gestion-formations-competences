@@ -1,0 +1,8 @@
+produire une attestation de formation en PDF
+envoyer un message à un apprenant par courriel
+valider un numéro de téléphone tunisien
+importer des inscriptions depuis un fichier Excel
+produire un calendrier iCalendar des sessions
+masquer les données personnelles dans les journaux
+brancher Prisma 8 sur NestJS 12
+limiter les tentatives de connexion avec Zod

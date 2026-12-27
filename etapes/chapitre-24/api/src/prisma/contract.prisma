@@ -1,0 +1,121 @@
+// use prisma-8
+
+capabilities {
+  +postgres16
+  +postgresDriver
+}
+
+enum Domaine {
+  @@type("pg/text@1")
+  Conception    = "conception"
+  Developpement = "developpement"
+  Donnees       = "donnees"
+  Reseaux       = "reseaux"
+}
+
+enum Role {
+  @@type("pg/text@1")
+  Apprenant      = "apprenant"
+  Formateur      = "formateur"
+  Responsable    = "responsable"
+  Administrateur = "administrateur"
+}
+
+enum Statut {
+  @@type("pg/text@1")
+  Active  = "active"
+  Annulee = "annulee"
+}
+
+model Utilisateur {
+  id           String              @id @default(sql`gen_random_uuid()`)
+  nom          String
+  courriel     String              @unique
+  role         Role                @default(Apprenant)
+  sessions     Session[]
+  inscriptions Inscription[]
+  acquises     CompetenceAcquise[] @relation(name: "apprenant")
+  validees     CompetenceAcquise[] @relation(name: "formateur")
+
+  @@check(expression: sql`courriel = lower(courriel)`, name: "courriel_minuscule")
+  @@map("utilisateur")
+}
+
+model Formation {
+  id           String            @id @default(sql`gen_random_uuid()`)
+  titre        String            @unique
+  domaine      Domaine
+  dureeHeures  Int               @map("duree_heures")
+  presentation String
+  sessions     Session[]
+  visees       CompetenceVisee[]
+
+  @@check(expression: sql`duree_heures > 0`, name: "duree_positive")
+  @@map("formation")
+}
+
+model Session {
+  id           String              @id @default(sql`gen_random_uuid()`)
+  formationId  String              @map("formation_id")
+  formateurId  String?             @map("formateur_id")
+  debut        Date
+  fin          Date
+  capacite     Int
+  formation    Formation           @relation(fields: [formationId], references: [id])
+  formateur    Utilisateur?        @relation(fields: [formateurId], references: [id])
+  inscriptions Inscription[]
+  validations  CompetenceAcquise[]
+
+  @@check(expression: sql`capacite >= 1`, name: "capacite_minimale")
+  @@check(expression: sql`fin >= debut`, name: "dates_dans_l_ordre")
+  @@map("session")
+}
+
+model Inscription {
+  id          String      @id @default(sql`gen_random_uuid()`)
+  sessionId   String      @map("session_id")
+  apprenantId String      @map("apprenant_id")
+  inscriteLe  DateTime    @default(now()) @map("inscrite_le")
+  statut      Statut      @default(Active)
+  annuleeLe   Date?       @map("annulee_le")
+  session     Session     @relation(fields: [sessionId], references: [id])
+  apprenant   Utilisateur @relation(fields: [apprenantId], references: [id])
+
+  @@index([sessionId, apprenantId], where: sql`statut = 'active'`, unique: true, name: "inscription_active_unique")
+  @@check(expression: sql`(statut = 'annulee') = (annulee_le IS NOT NULL)`, name: "date_si_annulee")
+  @@map("inscription")
+}
+
+model Competence {
+  id        String              @id @default(sql`gen_random_uuid()`)
+  libelle   String              @unique
+  visees    CompetenceVisee[]
+  acquises  CompetenceAcquise[]
+
+  @@map("competence")
+}
+
+model CompetenceVisee {
+  formationId  String     @map("formation_id")
+  competenceId String     @map("competence_id")
+  formation    Formation  @relation(fields: [formationId], references: [id], onDelete: Cascade)
+  competence   Competence @relation(fields: [competenceId], references: [id])
+
+  @@id([formationId, competenceId])
+  @@map("competence_visee")
+}
+
+model CompetenceAcquise {
+  apprenantId  String      @map("apprenant_id")
+  competenceId String      @map("competence_id")
+  sessionId    String      @map("session_id")
+  formateurId  String      @map("formateur_id")
+  valideeLe    Date        @map("validee_le")
+  apprenant    Utilisateur @relation(name: "apprenant", fields: [apprenantId], references: [id])
+  formateur    Utilisateur @relation(name: "formateur", fields: [formateurId], references: [id])
+  competence   Competence  @relation(fields: [competenceId], references: [id])
+  session      Session     @relation(fields: [sessionId], references: [id])
+
+  @@id([apprenantId, competenceId])
+  @@map("competence_acquise")
+}

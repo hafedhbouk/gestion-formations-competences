@@ -1,0 +1,8 @@
+[
+  { "id": "s2", "formationId": "f1", "debut": "2027-03-15", "fin": "2027-03-16", "capacite": 12, "formateurId": "u2" },
+  { "id": "s3", "formationId": "f1", "debut": "2027-04-12", "fin": "2027-04-13", "capacite": 12, "formateurId": "u2" },
+  { "id": "s4", "formationId": "f1", "debut": "2027-06-07", "fin": "2027-06-08", "capacite": 12 },
+  { "id": "s6", "formationId": "f3", "debut": "2027-05-24", "fin": "2027-05-26", "capacite": 10, "formateurId": "u2" },
+  { "id": "s5", "formationId": "f4", "debut": "2027-05-03", "fin": "2027-05-03", "capacite": 12, "formateurId": "u2" },
+  { "id": "s7", "formationId": "f5", "debut": "2027-04-05", "fin": "2027-04-06", "capacite": 8, "formateurId": "u2" }
+]

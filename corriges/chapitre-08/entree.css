@@ -1,0 +1,4 @@
+@import "../../maquette/node_modules/tailwindcss/index.css" source(".");
+
+/* Exercice 3 : le thème sombre dépend du choix enregistré dans la page. */
+@custom-variant choix-sombre (&:where([data-theme="sombre"] *));

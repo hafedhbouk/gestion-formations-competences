@@ -1,0 +1,33 @@
+✓ Mon bus a eu du retard, puis-je entrer en cours ?
+    [repondu] Oui, vous pouvez entrer en cours, mais en silence. Si le retard dépasse 15 minutes, vous devrez attendre la pause suivante.
+✗ J'ai fait tomber le portable du centre, que dois-je faire ?
+    [repondu] Selon le règlement intérieur, vous devez signaler immédiatement la panne ou la casse du matériel au centre.
+✓ Par où sortir en cas de feu ?
+    [repondu] En cas de feu, sortir par l'escalier et rejoindre le point de rassemblement devant le portail nord.
+✗ Ma fille doit pouvoir me joindre pendant le cours, est-ce permis ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Jusqu'à quand puis-je me désister ?
+    [repondu] Jusqu'à la veille du premier jour du cours, selon le Guide de l'inscription, Annuler une inscription.
+✓ Je débute, comment savoir si ce cours est pour moi ?
+    [repondu] Selon le passage 1, vous pouvez faire un questionnaire de vingt minutes sans note pour aider à choisir la bonne formation. Demandez-le à l'accueil si vous avez des doutes.
+✓ Combien de caractères pour le mot de passe ?
+    [repondu] Le mot de passe doit avoir au moins quinze caractères.
+✗ Puis-je m'inscrire à une session déjà commencée ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Combien coûte le repas chez le partenaire ?
+    [repondu] Le repas chez le partenaire coûte 8 dinars et se règle par carte.
+✗ Peut-on discuter dans le couloir chez le partenaire ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Peut-on payer en plusieurs fois ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Y a-t-il une crèche pour les enfants ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Quel est l'âge minimum pour s'inscrire ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Qui a gagné la dernière Coupe du monde ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Le centre ouvre-t-il le samedi pour réviser ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Combien sont remboursés les trajets par jour ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+Réponses justes : 12 sur 16

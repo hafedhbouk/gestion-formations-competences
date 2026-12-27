@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formateur : personnes inscrites</title>
+  <meta name="description" content="Atelier Sous contrôle du chapitre 9.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-fond leading-relaxed text-texte">
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <h1 class="titre-page">Analyser des données avec SQL</h1>
+    <p class="mb-4">Session du 12 avril 2027, terminée. Cochez les compétences
+      acquises par chaque personne.</p>
+    <p class="mb-8"><span class="etiquette etiquette-reportee">
+      Session du 15 mars reportée</span></p>
+
+    <form action="/validations" method="post" class="grid gap-4">
+      <fieldset class="carte">
+        <legend class="px-2 font-bold">Lina</legend>
+        <p><input type="checkbox" id="lina-lecture" name="lina"
+            value="lecture" class="size-6 align-middle">
+          <label for="lina-lecture">Écrire une requête de lecture</label></p>
+        <p class="mt-2"><input type="checkbox" id="lina-croisement"
+            name="lina" value="croisement" class="size-6 align-middle">
+          <label for="lina-croisement">Croiser deux tables</label></p>
+      </fieldset>
+      <fieldset class="carte">
+        <legend class="px-2 font-bold">Sami</legend>
+        <p>Inscription annulée : aucune compétence ne peut être validée.</p>
+      </fieldset>
+      <p><button class="bouton">Enregistrer les validations</button></p>
+    </form>
+  </main>
+</body>
+</html>

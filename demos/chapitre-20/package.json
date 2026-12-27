@@ -1,0 +1,22 @@
+{
+  "name": "essais-chapitre-20",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "tsc",
+    "http": "node http.ts",
+    "blocage": "node blocage.ts",
+    "ordre": "node ordre.ts",
+    "erreurs": "node erreurs.ts",
+    "arret": "node arret.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

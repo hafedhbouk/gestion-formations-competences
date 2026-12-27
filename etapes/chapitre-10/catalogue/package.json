@@ -1,0 +1,8 @@
+{
+  "name": "catalogue-formations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rapport": "node src/rapport.js"
+  }
+}

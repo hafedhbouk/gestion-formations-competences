@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes inscriptions | Formations et compétences</title>
+  <meta name="description"
+    content="Vos sessions à venir et vos compétences validées.">
+  <link rel="icon" href="../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-fond
+  leading-relaxed text-texte">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-surface px-4 py-2
+      focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-entete p-4 text-sur-entete">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="inscriptions.html" aria-current="page"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Mes inscriptions</a></li>
+        <li><a href="sessions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Sessions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-3xl px-4 py-8">
+    <h1 class="titre-page">Mes inscriptions</h1>
+    <p class="mb-8">Bonjour Lina. Vous avez une session à venir.</p>
+
+    <section aria-labelledby="titre-venir" class="mb-8">
+      <h2 id="titre-venir" class="titre-section">Sessions</h2>
+      <ul role="list" class="grid gap-4">
+        <li class="carte flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold">
+              <a href="formation.html">Analyser des données avec SQL</a></h3>
+            <p>12 avril 2027, salle 1</p>
+            <p class="etiquette etiquette-ouverte mt-2">Inscription active</p>
+          </div>
+          <button type="button" class="bouton bouton-secondaire">
+            Annuler l'inscription<span class="sr-only"> à Analyser des
+            données avec SQL, 12 avril 2027</span></button>
+        </li>
+        <li class="carte">
+          <h3 class="text-xl font-bold">Versionner un projet avec Git</h3>
+          <p>3 mai 2027, salle 2</p>
+          <p class="etiquette mt-2">Inscription annulée</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titre-acquis">
+      <h2 id="titre-acquis" class="titre-section">Compétences validées</h2>
+      <p>Aucune compétence n'est encore validée. Elles apparaîtront ici après
+        votre première session.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-bordure p-4 text-center text-texte-doux">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

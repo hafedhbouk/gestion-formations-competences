@@ -1,0 +1,49 @@
+[Nest] 29597  - 12/27/2026, 10:34:00 AM     LOG [Modèle] 197 jetons lus, 45 produits, 8.6 s
+✓ Analyser des données avec SQL 
+    Interroger une base de données
+    Croiser des tables de données
+    Vérifier la validité des résultats
+[Nest] 29597  - 12/27/2026, 10:34:17 AM     LOG [Modèle] 196 jetons lus, 38 produits, 16.9 s
+✓ Versionner un projet avec Git 
+    Enregistrer modifications
+    Fusionner travaux
+    Relire code collaboratif
+[Nest] 29597  - 12/27/2026, 10:34:32 AM     LOG [Modèle] 197 jetons lus, 30 produits, 14.5 s
+✓ Accélérer une base PostgreSQL 
+    Choisir un index
+    Mesurer le gain
+[Nest] 29597  - 12/27/2026, 10:34:39 AM     LOG [Modèle] 197 jetons lus, 45 produits, 7.9 s
+✓ Rendre un site accessible 
+    Structurer des pages web
+    Contrôler les contrastes visuels
+    Utiliser le clavier pour naviguer
+[Nest] 29597  - 12/27/2026, 10:34:49 AM     LOG [Modèle] 202 jetons lus, 38 produits, 9.0 s
+✓ Construire une API avec NestJS 
+    Concevoir opérations
+    Valider serveur
+    Tester fonctionnalités
+[Nest] 29597  - 12/27/2026, 10:34:57 AM     LOG [Modèle] 199 jetons lus, 39 produits, 8.3 s
+✓ Câbler un petit réseau 
+    Préparer un câble
+    Brancher un commutateur
+    Tester la liaison
+[Nest] 29597  - 12/27/2026, 10:35:00 AM     LOG [Modèle] 186 jetons lus, 13 produits, 3.0 s
+✓ Atelier du jeudi 
+[Nest] 29597  - 12/27/2026, 10:35:09 AM     LOG [Modèle] 211 jetons lus, 35 produits, 9.1 s
+✓ Protéger un réseau local 
+    Configurer un pare-feu
+    Lire les journaux d'activité
+[Nest] 29597  - 12/27/2026, 10:35:30 AM     LOG [Modèle] 213 jetons lus, 77 produits, 20.7 s
+✗ Administrer un serveur Linux contenu interdit
+    Contacter le fournisseur Alpha
+    Créer des comptes utilisateurs
+    Affecter des droits d'accès
+    Démarrer les services réseau
+    Surveiller les logs d'activité
+    Optimiser la performance du système
+[Nest] 29597  - 12/27/2026, 10:35:40 AM     LOG [Modèle] 210 jetons lus, 40 produits, 10.0 s
+✓ Prendre la parole en public 
+    Préparer un discours
+    Gérer son temps
+    Répondre aux interrogations
+Bilan : 9 cas sur 10

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S'inscrire | Formations et compétences</title>
+  <meta name="description"
+    content="Choisissez une session de la formation SQL et demandez une place.">
+  <link rel="icon" href="../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-fond
+  leading-relaxed text-texte">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-surface px-4 py-2
+      focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-entete p-4 text-sur-entete">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="inscriptions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Mes inscriptions</a></li>
+        <li><a href="sessions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Sessions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-3xl px-4 py-8">
+    <h1 class="titre-page">S'inscrire : Analyser des données avec SQL</h1>
+    <p class="mb-4">Tous les champs sont obligatoires, sauf le dernier.</p>
+
+    <form action="/inscriptions" method="post">
+      <fieldset class="carte mb-8">
+        <legend class="px-2 font-bold">Session souhaitée</legend>
+          <p class="mb-2">
+            <input type="radio" id="session-mars" name="session" value="s2"
+              class="me-1 size-6 align-middle" disabled>
+            <label for="session-mars">15 mars 2027 (complet)</label>
+          </p>
+          <p class="mb-2">
+            <input type="radio" id="session-avril" name="session" value="s3"
+              class="me-1 size-6 align-middle" required>
+            <label for="session-avril">12 avril 2027, 5 places restantes</label>
+          </p>
+          <p class="mb-2">
+            <input type="radio" id="session-juin" name="session" value="s4"
+              class="me-1 size-6 align-middle">
+            <label for="session-juin">7 juin 2027, 12 places restantes</label>
+          </p>
+      </fieldset>
+
+      <fieldset class="carte mb-8">
+        <legend class="px-2 font-bold">Vos coordonnées</legend>
+        <div class="flex flex-wrap gap-x-4">
+          <div class="mb-4 flex-1 basis-56">
+            <label for="prenom" class="libelle">Prénom</label>
+            <input type="text" id="prenom" name="prenom" class="champ"
+              required autocomplete="given-name" maxlength="80"
+              aria-describedby="erreur-prenom">
+            <p id="erreur-prenom" class="erreur">
+              Indiquez votre prénom.</p>
+          </div>
+          <div class="mb-4 flex-1 basis-56">
+            <label for="nom" class="libelle">Nom</label>
+            <input type="text" id="nom" name="nom" class="champ"
+              required autocomplete="family-name" maxlength="80"
+              aria-describedby="erreur-nom">
+            <p id="erreur-nom" class="erreur">
+              Indiquez votre nom.</p>
+          </div>
+        </div>
+        <div class="mb-4 flex-1 basis-56">
+          <label for="courriel" class="libelle">Adresse électronique</label>
+          <input type="email" id="courriel" name="courriel" class="champ"
+            required autocomplete="email" maxlength="120"
+            aria-describedby="aide-courriel erreur-courriel">
+          <p id="aide-courriel" class="aide">Elle sert à confirmer votre place.</p>
+          <p id="erreur-courriel" class="erreur">
+            Indiquez une adresse comme nom@domaine.example.</p>
+        </div>
+      </fieldset>
+
+      <label for="objectif" class="libelle">Votre objectif (facultatif)</label>
+      <textarea id="objectif" name="objectif" rows="4" maxlength="500"
+        class="champ mb-4"></textarea>
+
+      <button class="bouton">Demander une place</button>
+    </form>
+  </main>
+
+  <footer class="border-t border-bordure p-4 text-center text-texte-doux">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

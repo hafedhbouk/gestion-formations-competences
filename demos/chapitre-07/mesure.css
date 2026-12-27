@@ -1,0 +1,21 @@
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.reservee {
+  min-height: 6rem;
+}
+
+.annonce {
+  margin: 0;
+  padding: 1rem;
+  background-color: #e4e7eb;
+}

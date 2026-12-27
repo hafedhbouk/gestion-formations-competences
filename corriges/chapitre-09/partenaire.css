@@ -1,0 +1,17 @@
+@layer base {
+  [data-charte="partenaire"] {
+    --color-entete: #14532d;
+    --color-principale: #14532d;
+    --color-principale-forte: #0b3a1e;
+    --color-accent: #8a3a00;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-charte="partenaire"] {
+      --color-principale: #a3d9b5;
+      --color-principale-forte: #c8ead3;
+      --color-sur-principale: #0b3a1e;
+      --color-accent: #ffc599;
+    }
+  }
+}

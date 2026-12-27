@@ -1,0 +1,19 @@
+{
+  "name": "essais",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "types": "tsc --noEmit",
+    "analyse": "oxlint --type-aware --deny-warnings .",
+    "forme:controle": "prettier --check .",
+    "demos": "playwright test --config demos.config.ts",
+    "controle": "npm run types && npm run analyse && npm run forme:controle && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

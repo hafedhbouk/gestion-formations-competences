@@ -1,0 +1,31 @@
+{
+  "name": "catalogue-formations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:suivi": "vitest",
+    "test:couverture": "vitest run --coverage",
+    "analyse": "oxlint --type-aware --deny-warnings src",
+    "forme": "prettier --write src",
+    "forme:controle": "prettier --check src",
+    "controle": "npm run types && npm run analyse && npm run forme:controle && npm test",
+    "rapport": "node src/rapport.ts",
+    "demonstration": "node src/demonstration.ts",
+    "api": "node src/api-simulee.ts",
+    "consultation": "node src/consultation.ts",
+    "construire": "tsc -p tsconfig.construction.json",
+    "page": "npm run construire && node serveur.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

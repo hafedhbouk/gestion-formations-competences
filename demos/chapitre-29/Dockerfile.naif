@@ -1,0 +1,7 @@
+FROM node:26
+WORKDIR /app
+COPY . .
+RUN npm install
+RUN npm run build -w api
+WORKDIR /app/api
+CMD npm run start:prod

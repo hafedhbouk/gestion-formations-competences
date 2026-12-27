@@ -1,0 +1,22 @@
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+:focus {
+  outline: none;
+}
+
+.note {
+  color: #9aa5b1;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background-color: #1f4e79;
+  color: #ffffff;
+  cursor: pointer;
+}

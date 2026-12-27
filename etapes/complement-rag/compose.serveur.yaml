@@ -1,0 +1,24 @@
+# Ajouté à compose.yaml sur le serveur, par COMPOSE_FILE dans .env.
+x-exploitation: &exploitation
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '5' }
+
+services:
+  bd:
+    <<: *exploitation
+  api:
+    <<: *exploitation
+  interface:
+    <<: *exploitation
+    environment:
+      ADRESSE: ${DOMAINE:?obligatoire}
+    ports: !override
+      - 80:8080
+      - 443:8443
+    volumes:
+      - certificats:/data
+
+volumes:
+  certificats:

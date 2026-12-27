@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyser des données avec SQL | Formations et compétences</title>
+  <meta name="description"
+    content="Formation de 14 heures : interroger une base et croiser des tables.">
+  <link rel="icon" href="../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-fond
+  leading-relaxed text-texte">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-surface px-4 py-2
+      focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-entete p-4 text-sur-entete">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="inscriptions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Mes inscriptions</a></li>
+        <li><a href="sessions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Sessions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-7xl px-4 py-8">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <article>
+        <h1 class="titre-page">Analyser des données avec SQL</h1>
+        <p class="mb-8 max-w-prose">Une base de données répond vite et sans
+          hésiter, même à une question mal posée. Cette formation apprend à
+          écrire une requête, puis à contrôler sa réponse.</p>
+
+        <section aria-labelledby="titre-competences" class="mb-8">
+          <h2 id="titre-competences" class="titre-section">
+            Compétences visées</h2>
+          <ul class="list-disc ps-6">
+            <li>Écrire une requête de lecture</li>
+            <li>Croiser deux tables</li>
+            <li>Vérifier un résultat</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="titre-sessions">
+          <h2 id="titre-sessions" class="titre-section">Sessions</h2>
+          <table class="tableau mb-4">
+            <caption>Sessions ouvertes au premier semestre 2027</caption>
+            <thead>
+              <tr><th scope="col">Début</th><th scope="col">Lieu</th>
+                <th scope="col">Places</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">15 mars 2027</th><td>Salle 2</td>
+                <td><span class="etiquette etiquette-complete">
+                  Complète</span></td></tr>
+              <tr><th scope="row">12 avril 2027</th><td>Salle 1</td>
+                <td><span class="etiquette etiquette-ouverte">
+                  5 places</span></td></tr>
+              <tr><th scope="row">7 juin 2027</th><td>Salle 2</td>
+                <td><span class="etiquette etiquette-ouverte">
+                  12 places</span></td></tr>
+            </tbody>
+          </table>
+          <p><a href="inscription.html" class="bouton">
+            S'inscrire à une session de SQL</a></p>
+        </section>
+      </article>
+
+      <aside aria-labelledby="titre-pratique" class="carte self-start">
+        <h2 id="titre-pratique" class="mb-2 text-xl font-bold">
+          En pratique</h2>
+        <dl>
+          <dt class="font-semibold">Durée</dt>
+          <dd class="mb-2">14 heures, sur deux jours</dd>
+          <dt class="font-semibold">Prérequis</dt>
+          <dd>Savoir utiliser un tableur</dd>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-bordure p-4 text-center text-texte-doux">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

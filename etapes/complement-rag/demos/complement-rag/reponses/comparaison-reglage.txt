@@ -1,0 +1,14 @@
+vecteurs  texte  fusion
+    1       -       1   Je serai malade demain, qui dois-je avertir ?
+    1       -       1   Où puis-je garer ma voiture ?
+    1       -       2   Est-ce que je peux réchauffer mon plat sur place ?
+    1       -       1   Comment avoir le wifi ?
+    7       1       2   Il n'y a plus de place, que faire ?
+    1       -       4   Mon PC est-il assez puissant pour suivre la formation ?
+    1       -       1   Comment prouver mes acquis à mon patron ?
+    2       2       1   Je me déplace en fauteuil, puis-je venir ?
+    1       2       1   À quelle heure ferme l'accueil le midi ?
+    1       1       1   Que faut-il montrer pour entrer chez le partenaire ?
+vecteurs : premier 8, parmi quatre 9
+texte : premier 2, parmi quatre 4
+fusion : premier 7, parmi quatre 10

@@ -1,0 +1,22 @@
+/* À charger après style.css, sur la page du catalogue. */
+@layer composants {
+  .catalogue {
+    row-gap: 0;
+  }
+
+  .catalogue .emplacement {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    container-type: normal;
+    margin-block-end: var(--espace-m);
+  }
+
+  .catalogue .formation {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    height: auto;
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choisir une session</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="dist/page.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Choisir une session</h1>
+    <p id="message" role="status">Chargement des sessions.</p>
+    <ul id="sessions" role="list"></ul>
+  </main>
+
+  <template id="modele-session">
+    <li>
+      <div>
+        <h2></h2>
+        <p></p>
+      </div>
+      <button type="button">S'inscrire</button>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessions | Formations et compétences</title>
+  <meta name="description"
+    content="Le remplissage des sessions ouvertes, pour le responsable de
+      formation.">
+  <link rel="icon" href="../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-fond
+  leading-relaxed text-texte">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-surface px-4 py-2
+      focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-entete p-4 text-sur-entete">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="inscriptions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Mes inscriptions</a></li>
+        <li><a href="sessions.html" aria-current="page"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Sessions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-7xl px-4 py-8">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <h1 class="titre-page">Remplissage des sessions</h1>
+      <button type="button" class="bouton">Ouvrir une session</button>
+    </div>
+
+    <dl class="mb-8 grid gap-4 sm:grid-cols-3">
+      <div class="carte"><dt>Sessions ouvertes</dt>
+        <dd class="text-3xl font-bold">4</dd></div>
+      <div class="carte"><dt>Inscriptions actives</dt>
+        <dd class="text-3xl font-bold">31</dd></div>
+      <div class="carte"><dt>Places restantes</dt>
+        <dd class="text-3xl font-bold">17</dd></div>
+    </dl>
+
+    <div role="region" aria-labelledby="titre-tableau" tabindex="0"
+      class="overflow-x-auto">
+      <table class="tableau min-w-3xl">
+        <caption id="titre-tableau">Sessions du premier semestre 2027</caption>
+        <thead>
+          <tr><th scope="col">Formation</th><th scope="col">Début</th>
+            <th scope="col">Formateur</th><th scope="col">Inscrits</th>
+            <th scope="col">État</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Analyser des données avec SQL</th>
+              <td>15 mars 2027</td><td>Karim</td>
+              <td><label class="whitespace-nowrap">12 sur 12
+                <progress value="12" max="12"
+                  class="w-24 align-middle accent-principale"></progress>
+              </label></td>
+              <td><span class="etiquette etiquette-complete">Complète</span></td>
+            </tr>
+            <tr><th scope="row">Analyser des données avec SQL</th>
+              <td>12 avril 2027</td><td>Karim</td>
+              <td><label class="whitespace-nowrap">7 sur 12
+                <progress value="7" max="12"
+                  class="w-24 align-middle accent-principale"></progress>
+              </label></td>
+              <td><span class="etiquette etiquette-ouverte">Ouverte</span></td>
+            </tr>
+            <tr><th scope="row">Versionner un projet avec Git</th>
+              <td>3 mai 2027</td><td>Inès</td>
+              <td><label class="whitespace-nowrap">12 sur 12
+                <progress value="12" max="12"
+                  class="w-24 align-middle accent-principale"></progress>
+              </label></td>
+              <td><span class="etiquette etiquette-complete">Complète</span></td>
+            </tr>
+            <tr><th scope="row">Analyser des données avec SQL</th>
+              <td>7 juin 2027</td><td>Inès</td>
+              <td><label class="whitespace-nowrap">0 sur 12
+                <progress value="0" max="12"
+                  class="w-24 align-middle accent-principale"></progress>
+              </label></td>
+              <td><span class="etiquette etiquette-ouverte">Ouverte</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="border-t border-bordure p-4 text-center text-texte-doux">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

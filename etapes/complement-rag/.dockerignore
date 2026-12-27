@@ -1,0 +1,15 @@
+# Tout est exclu, puis seul le nécessaire revient.
+*
+!package.json
+!package-lock.json
+!contrats
+!api
+!interface
+!essais/package.json
+**/node_modules
+**/dist
+**/.env*
+**/*.log
+**/*.tsbuildinfo
+**/test
+**/corriges

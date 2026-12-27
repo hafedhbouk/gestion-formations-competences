@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.contact {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.encadre {
+  max-width: 600px;
+  border: 1px solid #7b8794;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}

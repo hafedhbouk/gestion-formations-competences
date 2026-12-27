@@ -1,0 +1,23 @@
+11:10:51 debut : lecture du besoin, des regles du depot et du code des competences
+11:11:14 architecture demandee a Qwen2.5 7B, sans la specification
+11:11:41 vague 1 : specification (R8 a R10, neuf scenarios)
+11:11:41 vague 2 : controles ecrits avant le code, depuis la specification
+11:11:48 controles lances sans le code : tous echouent
+11:12:16 defaut du controle : le scenario 3 reussit sans code (undefined = undefined) ; statut 201 exige
+11:12:29 vague 3 : contrat, schema de la base, migration
+11:13:06 vague 4 : service, routes
+11:13:12 premier passage : types et analyse
+11:13:21 defaut 1 : HORLOGE absente du module ; types et analyse n'avaient rien dit
+11:13:35 12 controles sur 12 ; controle eprouve en retirant le verrou
+11:14:15 defaut 2 : sans verrou, le scenario 3 reussit encore, trois fois sur trois ; le controle ne prouve rien
+11:15:20 vague 5 : pages obtenir, imprimer, verifier
+11:15:42 defaut 3 : la saisie d'un formulaire peut etre un fichier ; trouve par oxlint, pas par les types ni les tests
+11:16:26 vague 5 terminee : 24 parcours reussis
+11:16:26 vague 6 : relecture selon la grille, essai derriere Caddy
+11:16:52 defaut 4 : le code de l'attestation, qui suffit a la lire, est ecrit dans le journal de Caddy (adresse et Referer)
+11:16:52 defaut 5 : la reponse de verification n'interdit pas la mise en cache ; un retrait pourrait rester invisible
+11:17:37 defauts 4 et 5 corriges, verifies derriere Caddy : aucun code dans le journal
+11:18:11 controles eprouves : cinq fautes volontaires
+11:18:35 24 parcours reussis ; fin
+11:18:48 defaut 6 : liste des operations mal rangee dans le test, 'attente' precede 'attestations' ; trouve par le controle complet
+11:19:20 controle complet reussi : API 38, 26 et 192, interface 29, 24 parcours

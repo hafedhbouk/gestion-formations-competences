@@ -1,0 +1,33 @@
+✗ Je serai malade demain, qui dois-je avertir ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✗ Où puis-je garer ma voiture ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✗ Est-ce que je peux réchauffer mon plat sur place ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✗ Comment avoir le wifi ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✗ Il n'y a plus de place, que faire ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Mon PC est-il assez puissant pour suivre la formation ?
+    [repondu] Votre PC doit avoir au moins 8 Go de mémoire et des droits d'administration pour l'installation des logiciels.
+✗ Comment prouver mes acquis à mon patron ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✗ Je me déplace en fauteuil, puis-je venir ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ À quelle heure ferme l'accueil le midi ?
+    [repondu] L'accueil ferme entre 12 h et 13 h.
+✓ Que faut-il montrer pour entrer chez le partenaire ?
+    [repondu] Il faut présenter une pièce d'identité au gardien pour obtenir un badge d'accès.
+✓ Quel est le prix de la formation SQL ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Le centre propose-t-il un logement ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Quel est le numéro de téléphone du directeur ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Peut-on venir avec son chien ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Quelle est la capitale du Portugal ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Les formations sont-elles possibles à distance ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+Réponses justes : 9 sur 16

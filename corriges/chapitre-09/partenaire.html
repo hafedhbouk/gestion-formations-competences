@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr" data-charte="partenaire">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charte du partenaire</title>
+  <meta name="description"
+    content="Les composants visuels de l'application et leurs états.">
+  <link rel="icon" href="../../pages/images/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-fond
+  leading-relaxed text-texte">
+  <a href="#contenu"
+    class="absolute top-0 left-0 -translate-y-full bg-surface px-4 py-2
+      focus:translate-y-0 focus:-outline-offset-4
+      motion-safe:transition-transform">Aller au contenu</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2
+    bg-entete p-4 text-sur-entete">
+    <p class="font-bold">Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        <li><a href="index.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Accueil</a></li>
+        <li><a href="catalogue.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Catalogue</a></li>
+        <li><a href="inscriptions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Mes inscriptions</a></li>
+        <li><a href="sessions.html"
+          class="inline-block py-1 text-sur-entete outline-current
+            aria-[current=page]:font-bold">Sessions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="mx-auto w-full max-w-3xl px-4 py-8">
+    <h1 class="titre-page">Composants de l'application</h1>
+    <p class="mb-8">Cette page sert de référence à l'équipe.</p>
+
+    <section aria-labelledby="titre-boutons" class="mb-8">
+      <h2 id="titre-boutons" class="titre-section">Boutons</h2>
+      <div class="flex flex-wrap gap-4">
+        <button type="button" class="bouton">Action principale</button>
+        <button type="button" class="bouton bouton-secondaire">
+          Action secondaire</button>
+        <button type="button" class="bouton" disabled>Indisponible</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-etiquettes" class="mb-8">
+      <h2 id="titre-etiquettes" class="titre-section">Étiquettes</h2>
+      <p class="flex flex-wrap gap-4">
+        <span class="etiquette">14 heures</span>
+        <span class="etiquette etiquette-ouverte">5 places</span>
+        <span class="etiquette etiquette-complete">Complète</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="titre-champs" class="mb-8">
+      <h2 id="titre-champs" class="titre-section">Champ</h2>
+      <label for="exemple" class="libelle">Adresse électronique</label>
+      <input type="email" id="exemple" class="champ" required
+        autocomplete="email" aria-describedby="aide-exemple erreur-exemple">
+      <p id="aide-exemple" class="aide">Elle sert à confirmer votre place.</p>
+      <p id="erreur-exemple" class="erreur">Indiquez une adresse comme
+        nom@domaine.example.</p>
+    </section>
+
+    <section aria-labelledby="titre-cartes">
+      <h2 id="titre-cartes" class="titre-section">Carte</h2>
+      <article class="carte">
+        <h3 class="mb-2 text-xl font-bold">Titre de la formation</h3>
+        <p>Une phrase de présentation.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-bordure p-4 text-center text-texte-doux">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ouvrir une session | Formations et compétences</title>
+</head>
+<body>
+  <main>
+    <h1>Ouvrir une session</h1>
+    <form action="/sessions" method="post">
+      <p>
+        <label for="formation">Formation</label>
+        <select id="formation" name="formation" required>
+          <option value="">Choisissez une formation</option>
+          <option value="sql-analyse">Analyser des données avec SQL</option>
+          <option value="api-nestjs">Construire une API avec NestJS</option>
+        </select>
+      </p>
+      <p>
+        <label for="debut">Date de début</label>
+        <input type="date" id="debut" name="debut" required>
+      </p>
+      <p>
+        <label for="lieu">Lieu</label>
+        <input type="text" id="lieu" name="lieu" maxlength="80" required>
+      </p>
+      <p>
+        <label for="capacite">Capacité</label>
+        <input type="number" id="capacite" name="capacite" min="1" step="1"
+          required>
+      </p>
+      <p><button type="submit">Ouvrir la session</button></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription à une session | Formations et compétences</title>
+  <meta name="description"
+    content="Demandez une place dans une session de la formation SQL.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <p>Centre de formation</p>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="inscription.html" aria-current="page">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenu">
+    <h1>S'inscrire : Analyser des données avec SQL</h1>
+    <p>Tous les champs sont obligatoires, sauf le dernier.</p>
+
+    <form action="/inscriptions" method="post">
+      <fieldset class="groupe">
+        <legend>Session souhaitée</legend>
+        <p>
+          <input type="radio" id="session-mars" name="session" value="s2"
+            disabled>
+          <label for="session-mars">15 mars 2027 (complet)</label>
+        </p>
+        <p>
+          <input type="radio" id="session-avril" name="session" value="s3"
+            required>
+          <label for="session-avril">12 avril 2027, 5 places restantes</label>
+        </p>
+        <p>
+          <input type="radio" id="session-juin" name="session" value="s4">
+          <label for="session-juin">7 juin 2027, 12 places restantes</label>
+        </p>
+      </fieldset>
+
+      <fieldset class="groupe">
+        <legend>Vos coordonnées</legend>
+        <p>
+          <label for="prenom">Prénom</label>
+          <input class="champ" type="text" id="prenom" name="prenom"
+            autocomplete="given-name" maxlength="80" required>
+        </p>
+        <p>
+          <label for="nom">Nom</label>
+          <input class="champ" type="text" id="nom" name="nom"
+            autocomplete="family-name" maxlength="80" required>
+        </p>
+        <p>
+          <label for="courriel">Adresse électronique</label>
+          <input class="champ" type="email" id="courriel" name="courriel"
+            autocomplete="email" aria-describedby="aide-courriel" required>
+          <small id="aide-courriel">Elle sert à confirmer votre place.</small>
+        </p>
+      </fieldset>
+
+      <p>
+        <label for="objectif">Votre objectif (facultatif)</label>
+        <textarea class="champ" id="objectif" name="objectif" rows="4" cols="50"
+          maxlength="500"></textarea>
+      </p>
+
+      <p><button class="bouton" type="submit">Demander une place</button></p>
+    </form>
+  </main>
+
+  <footer class="pied">
+    <p>Application pédagogique, données fictives.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "extends": "../../etapes/chapitre-14/catalogue/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../..",
+    "typeRoots": ["node_modules/@types"]
+  },
+  "include": ["*.ts"]
+}

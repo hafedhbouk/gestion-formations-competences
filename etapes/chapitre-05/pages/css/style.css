@@ -1,0 +1,233 @@
+@layer remise, base, composants;
+
+@layer remise {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    --couleur-texte: #1f2933;
+    --couleur-texte-doux: #52606d;
+    --couleur-fond: #f5f7fa;
+    --couleur-surface: #ffffff;
+    --couleur-principale: #1f4e79;
+    --couleur-principale-foncee: #163a5a;
+    --couleur-accent: #a63d1f;
+    --couleur-bordure: #cbd2d9;
+    --couleur-champ: #7b8794;
+
+    --espace-xs: 0.25rem;
+    --espace-s: 0.5rem;
+    --espace-m: 1rem;
+    --espace-l: 2rem;
+
+    --rayon: 0.5rem;
+    --largeur-lecture: 45rem;
+    --taille-titre: clamp(1.75rem, 1.4rem + 1.75vw, 2.5rem);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-block: 0 var(--espace-s);
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: var(--taille-titre);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  figure,
+  table {
+    margin-block: 0 var(--espace-m);
+  }
+
+  figure {
+    margin-inline: 0;
+  }
+
+  figcaption,
+  small {
+    color: var(--couleur-texte-doux);
+    font-size: 0.875rem;
+  }
+
+  a {
+    color: var(--couleur-principale);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer composants {
+  .entete {
+    padding: var(--espace-m);
+    background-color: var(--couleur-principale);
+    color: #ffffff;
+
+    a {
+      color: inherit;
+    }
+
+    p {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: inline-block;
+      margin-inline-end: var(--espace-m);
+    }
+
+    [aria-current="page"] {
+      font-weight: 700;
+      text-decoration-thickness: 3px;
+    }
+
+    :focus-visible {
+      outline-color: #ffffff;
+    }
+  }
+
+  .contenu {
+    max-width: calc(var(--largeur-lecture) + 2 * var(--espace-m));
+    margin-inline: auto;
+    padding: var(--espace-l) var(--espace-m);
+  }
+
+  .pied {
+    padding: var(--espace-m);
+    border-top: 1px solid var(--couleur-bordure);
+    color: var(--couleur-texte-doux);
+    text-align: center;
+  }
+
+  .section {
+    margin-block-end: var(--espace-l);
+  }
+
+  .carte {
+    margin-block-end: var(--espace-m);
+    padding: var(--espace-m);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background-color: var(--couleur-surface);
+  }
+
+  .etiquette {
+    display: inline-block;
+    margin: 0;
+    padding: var(--espace-xs) var(--espace-s);
+    border: 1px solid currentcolor;
+    border-radius: var(--rayon);
+    color: var(--couleur-texte-doux);
+    font-size: 0.875rem;
+  }
+
+  .tableau {
+    width: 100%;
+    border-collapse: collapse;
+
+    caption {
+      margin-block-end: var(--espace-s);
+      font-weight: 700;
+      text-align: start;
+    }
+
+    th,
+    td {
+      padding: var(--espace-s);
+      border-block-end: 1px solid var(--couleur-bordure);
+      text-align: start;
+    }
+  }
+
+  .groupe {
+    margin: 0 0 var(--espace-l);
+    padding: var(--espace-m);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    background-color: var(--couleur-surface);
+
+    legend {
+      padding-inline: var(--espace-s);
+      font-weight: 700;
+    }
+
+    label:has(+ .champ) {
+      display: block;
+      font-weight: 600;
+    }
+  }
+
+  .champ {
+    display: block;
+    width: 100%;
+    padding: var(--espace-s);
+    border: 1px solid var(--couleur-champ);
+    border-radius: var(--rayon);
+    background-color: var(--couleur-surface);
+    color: inherit;
+  }
+
+  .bouton {
+    display: inline-block;
+    padding: 0.75em 1.25em;
+    border: 0;
+    border-radius: var(--rayon);
+    background-color: var(--couleur-principale);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--couleur-principale-foncee);
+    }
+  }
+}

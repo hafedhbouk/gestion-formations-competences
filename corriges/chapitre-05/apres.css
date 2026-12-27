@@ -1,0 +1,16 @@
+@layer base, composants;
+
+@layer base {
+  a {
+    color: #1f4e79;
+  }
+}
+
+@layer composants {
+  .bouton {
+    display: inline-block;
+    padding: 0.75em 1.25em;
+    background-color: #1f4e79;
+    color: #ffffff;
+  }
+}

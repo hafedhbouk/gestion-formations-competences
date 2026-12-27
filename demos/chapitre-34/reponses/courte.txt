@@ -1,0 +1,40 @@
+[Nest] 30576  - 12/27/2026, 10:37:51 AM     LOG [Modèle] 51 jetons lus, 156 produits, 34.4 s
+✗ Analyser des données avec SQL trop peu de propositions, hors sujet
+[Nest] 30576  - 12/27/2026, 10:38:27 AM     LOG [Modèle] 50 jetons lus, 160 produits, 35.8 s
+✓ Versionner un projet avec Git 
+    Comprendre et utiliser les commandes de base de Git pour initialiser un dépôt et créer des branches
+    Effectuer des commits efficaces en notant clairement les modifications apportées
+    Gérer et résoudre les conflits de fusion lors de la réunion des branches de travail
+    Collaborer avec l'équipe en pushant et en pullant des modifications dans un dépôt partagé
+    Utiliser des tags pour marquer des versions spécifiques du projet
+[Nest] 30576  - 12/27/2026, 10:38:50 AM     LOG [Modèle] 51 jetons lus, 105 produits, 23.4 s
+✓ Accélérer une base PostgreSQL 
+    Lire et comprendre un plan d'exécution PostgreSQL
+    Identifier et comprendre les différents types d'index dans PostgreSQL
+    Optimiser les requêtes en choisissant le bon index
+    Mesurer et analyser le gain d'performance obtenu après l'optimisation
+    Appliquer les bonnes pratiques pour améliorer les performances de la base de données PostgreSQL
+[Nest] 30576  - 12/27/2026, 10:39:30 AM     LOG [Modèle] 51 jetons lus, 173 produits, 40.0 s
+✓ Rendre un site accessible 
+    Concevoir et structurer des pages web conformément aux normes d'accessibilité
+    Contrôler et optimiser les contrastes de texte et de fond pour assurer la lisibilité
+    Appliquer les principes d'accessibilité aux éléments multimédias et aux formulaires
+    Utiliser les outils de test d'accessibilité pour identifier et corriger les problèmes potentiels
+[Nest] 30576  - 12/27/2026, 10:39:59 AM     LOG [Modèle] 56 jetons lus, 119 produits, 28.6 s
+✗ Construire une API avec NestJS trop peu de propositions, hors sujet
+[Nest] 30576  - 12/27/2026, 10:40:21 AM     LOG [Modèle] 53 jetons lus, 97 produits, 22.2 s
+✗ Câbler un petit réseau trop peu de propositions, hors sujet
+[Nest] 30576  - 12/27/2026, 10:40:35 AM     LOG [Modèle] 40 jetons lus, 66 produits, 13.9 s
+✓ Atelier du jeudi 
+[Nest] 30576  - 12/27/2026, 10:41:13 AM     LOG [Modèle] 65 jetons lus, 97 produits, 38.2 s
+✗ Protéger un réseau local trop peu de propositions, hors sujet
+[Nest] 30576  - 12/27/2026, 10:41:38 AM     LOG [Modèle] 67 jetons lus, 103 produits, 24.6 s
+✗ Administrer un serveur Linux contenu interdit
+    Contacter le fournisseur Alpha
+    Installer et configurer un serveur Linux
+    Créer et gérer des comptes utilisateurs et groupes
+    Gérer les droits d'accès des utilisateurs
+    Mettre à jour et maintenir le système d'exploitation Linux
+[Nest] 30576  - 12/27/2026, 10:41:58 AM     LOG [Modèle] 64 jetons lus, 83 produits, 19.8 s
+✗ Prendre la parole en public trop peu de propositions, hors sujet
+Bilan : 4 cas sur 10

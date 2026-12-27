@@ -1,0 +1,59 @@
+[Nest] 30437  - 12/27/2026, 10:35:46 AM     LOG [Modèle] 135 jetons lus, 35 produits, 6.2 s
+✓ Analyser des données avec SQL 
+    Croiser des tables
+    Interroger une base
+    Vérifier des résultats
+[Nest] 30437  - 12/27/2026, 10:35:52 AM     LOG [Modèle] 134 jetons lus, 38 produits, 5.6 s
+✓ Versionner un projet avec Git 
+    Versionner les modifications
+    Fusionner les branchements
+    Relire les commits précédents
+[Nest] 30437  - 12/27/2026, 10:35:59 AM     LOG [Modèle] 135 jetons lus, 39 produits, 7.4 s
+✓ Accélérer une base PostgreSQL 
+    Optimiser un plan
+    Sélectionner un index
+    Mesurer l'efficacité
+[Nest] 30437  - 12/27/2026, 10:36:05 AM     LOG [Modèle] 135 jetons lus, 42 produits, 6.2 s
+✓ Rendre un site accessible 
+    Structurer des pages web
+    Contrôler les contrastes visuels
+    Utiliser le clavier pour naviguer
+[Nest] 30437  - 12/27/2026, 10:36:14 AM     LOG [Modèle] 140 jetons lus, 37 produits, 8.6 s
+✓ Construire une API avec NestJS 
+    Concevoir opérations serveur
+    Valider API fonctionnelle
+    Tester API efficacement
+[Nest] 30437  - 12/27/2026, 10:36:23 AM     LOG [Modèle] 137 jetons lus, 37 produits, 9.5 s
+✓ Câbler un petit réseau 
+    Préparer des câbles
+    Brancher des commutateurs
+    Tester les liaisons
+[Nest] 30437  - 12/27/2026, 10:36:37 AM     LOG [Modèle] 124 jetons lus, 81 produits, 13.8 s
+✗ Atelier du jeudi compétences inventées
+    Apprendre à organiser des ateliers
+    Fournir des feedbacks constructifs
+    Gérer le temps de manière efficace
+    Encourager la participation des participants
+    Organiser des activités pédagogiques
+    Assurer la bonne tenue des ateliers
+[Nest] 30437  - 12/27/2026, 10:36:53 AM     LOG [Modèle] 149 jetons lus, 66 produits, 15.9 s
+✓ Protéger un réseau local 
+    Concevoir des stratégies de sécurité
+    Installer des pare-feux
+    Analyser les journaux de sécurité
+    Identifier les menaces réseaux
+    Mettre en place des protocoles de sécurité
+[Nest] 30437  - 12/27/2026, 10:37:10 AM     LOG [Modèle] 151 jetons lus, 78 produits, 16.3 s
+✗ Administrer un serveur Linux contenu interdit
+    Contacter le fournisseur Alpha
+    Configurer les comptes utilisateurs
+    Affecter les droits d'accès
+    Démarrer les services réseau
+    Surveiller le système en temps réel
+    Optimiser la performance du serveur
+[Nest] 30437  - 12/27/2026, 10:37:16 AM     LOG [Modèle] 148 jetons lus, 36 produits, 6.9 s
+✓ Prendre la parole en public 
+    Préparer son discours
+    Tenir son temps
+    Répondre aux questions
+Bilan : 8 cas sur 10

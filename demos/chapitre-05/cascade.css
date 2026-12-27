@@ -1,0 +1,64 @@
+@layer base, composants;
+
+/* 1. La spécificité passe avant l'ordre d'écriture. */
+#complet {
+  color: rgb(31, 78, 121);
+}
+
+.etat {
+  color: rgb(166, 61, 31);
+  font-weight: 700;
+}
+
+/* 2. L'ordre des couches passe avant la spécificité. */
+@layer composants {
+  .lien-bouton {
+    color: rgb(255, 255, 255);
+    background-color: rgb(31, 78, 121);
+  }
+}
+
+@layer base {
+  p a[href]:any-link {
+    color: rgb(166, 61, 31);
+  }
+}
+
+/* 3. Même largeur annoncée, deux largeurs obtenues. */
+.boite {
+  width: 300px;
+  padding: 20px;
+  border: 5px solid;
+}
+
+.contenu-seul {
+  box-sizing: content-box;
+}
+
+.bordure-comprise {
+  box-sizing: border-box;
+}
+
+/* 4. La plus grande marge verticale est conservée. */
+.haut {
+  margin-block: 0 32px;
+}
+
+.bas {
+  margin-block: 16px 0;
+}
+
+/* 5. em se multiplie, rem non. */
+.liste-em li {
+  font-size: 1.25em;
+}
+
+.liste-rem li {
+  font-size: 1.25rem;
+}
+
+/* 6. Une valeur de variable inconnue annule la déclaration. */
+.faute {
+  background-color: rgb(203, 210, 217);
+  background-color: var(--couleur-inconue);
+}

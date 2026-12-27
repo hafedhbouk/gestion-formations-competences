@@ -1,0 +1,77 @@
+* {
+  box-sizing: border-box;
+}
+
+.cadre {
+  width: 800px;
+  margin-block-end: 16px;
+  border: 0;
+  background-color: #cbd2d9;
+}
+
+.cadre > * {
+  margin: 0;
+  outline: 1px solid #1f2933;
+}
+
+/* 1. L'espace libre se partage dans le rapport 1 pour 2. */
+.souple {
+  display: flex;
+}
+
+.fixe {
+  flex: 0 0 200px;
+}
+
+.un {
+  flex: 1 1 0;
+}
+
+.deux {
+  flex: 2 1 0;
+}
+
+/* 2. 1fr ne descend pas sous la largeur minimale du contenu. */
+.deux-fr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.deux-minmax {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+
+/* 3. auto-fill garde les colonnes vides, auto-fit les ferme. */
+.remplir {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.ajuster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* 4. Chaque carte reprend les trois lignes de la grille. */
+.commune {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.commune article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+/* 5. Premier s'affiche en dernier, mais reste le premier au clavier. */
+.inverse {
+  display: flex;
+  gap: 16px;
+}
+
+.inverse a:first-child {
+  order: 1;
+}

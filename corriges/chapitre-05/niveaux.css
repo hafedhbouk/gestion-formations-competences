@@ -1,0 +1,21 @@
+.niveau {
+  --niveau-texte: #1b5e20;
+  --niveau-fond: #e8f5e9;
+
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.5rem;
+  background-color: var(--niveau-fond);
+  color: var(--niveau-texte);
+}
+
+.niveau-intermediaire {
+  --niveau-texte: #7a4100;
+  --niveau-fond: #fff3e0;
+}
+
+.niveau-avance {
+  --niveau-texte: #8e1c1c;
+  --niveau-fond: #fdecea;
+}

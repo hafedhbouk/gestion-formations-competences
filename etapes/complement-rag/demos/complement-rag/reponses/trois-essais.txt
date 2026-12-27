@@ -1,0 +1,55 @@
+## formateur|Combien sont remboursés les trajets par jour ?
+[Nest] 24508  - 12/27/2026, 2:25:51 PM     LOG [Modèle] 501 jetons lus, 90 produits, 27.0 s
+{
+  statut: 'repondu',
+  reponse: 'Les trajets par jour sont remboursés dans la limite de 60 dinars.',
+  sources: [
+    {
+      titre: 'Guide du formateur',
+      rubrique: 'Frais de déplacement',
+      lien: '/documents/guide-formateur#frais-de-deplacement'
+    }
+  ]
+}
+## apprenant|Le repas est-il gratuit chez le partenaire ?
+[Nest] 24563  - 12/27/2026, 2:26:19 PM     LOG [Modèle] 513 jetons lus, 81 produits, 26.6 s
+{
+  statut: 'repondu',
+  reponse: 'Le repas est offert chez le partenaire.',
+  sources: [
+    {
+      titre: 'Accueil dans les locaux du partenaire',
+      rubrique: 'Pause déjeuner',
+      lien: '/documents/salle-partenaire#pause-dejeuner'
+    }
+  ]
+}
+## apprenant|À qui écrire pour le repas du partenaire ?
+[Nest] 24617  - 12/27/2026, 2:26:40 PM     LOG [Modèle] 516 jetons lus, 79 produits, 20.0 s
+[Nest] 24617  - 12/27/2026, 2:26:40 PM    WARN [Documents] Réponse écartée : aucun extrait exact.
+{
+  statut: 'extraits',
+  reponse: 'Ces passages peuvent vous aider.',
+  sources: [
+    {
+      titre: 'Accueil dans les locaux du partenaire',
+      rubrique: 'Pause déjeuner',
+      lien: '/documents/salle-partenaire#pause-dejeuner'
+    },
+    {
+      titre: 'Accueil dans les locaux du partenaire',
+      rubrique: 'Accéder au bâtiment',
+      lien: '/documents/salle-partenaire#acceder-au-batiment'
+    },
+    {
+      titre: 'Règlement intérieur',
+      rubrique: 'Repas et boissons',
+      lien: '/documents/reglement-interieur#repas-et-boissons'
+    },
+    {
+      titre: "Guide de l'inscription",
+      rubrique: 'Situation de handicap',
+      lien: '/documents/guide-inscription#situation-de-handicap'
+    }
+  ]
+}

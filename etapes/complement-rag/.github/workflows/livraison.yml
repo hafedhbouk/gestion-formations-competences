@@ -1,0 +1,125 @@
+name: Contrôle et livraison
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Lire le code suffit ; une tâche demande ce qui lui manque.
+permissions:
+  contents: read
+
+# Un nouvel envoi rend inutile le contrôle du précédent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      bd:
+        image: pgvector/pgvector:1.0.0-pg19
+        env:
+          POSTGRES_PASSWORD: essais
+          POSTGRES_DB: centre_essais
+          POSTGRES_INITDB_ARGS: --locale-provider=icu --icu-locale=fr
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1" --health-interval 5s
+          --health-retries 12
+    env:
+      BASE_ESSAIS: postgres://postgres:essais@localhost:5432/centre_essais
+      BASE_PARCOURS: postgres://postgres:essais@localhost:5432/centre_parcours
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - name: Créer la base des parcours
+        run: psql "$BASE_ESSAIS" -c 'CREATE DATABASE centre_parcours'
+      - run: npm run controle
+
+  images:
+    needs: controle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ github.sha }}
+      # Valeurs jetables, sans rapport avec la production.
+      BD_MOT_DE_PASSE: valeur-jetable
+      JETON_SECRET: valeur-jetable-de-plus-de-32-caracteres
+      CONNEXIONS_PAR_MINUTE: 1000
+      REQUETES_PAR_MINUTE: 10000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2
+        with: { node-version: 26, package-manager-cache: false }
+      - name: Nommer le registre, en minuscules
+        run: echo "REGISTRE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Construire
+        run: docker compose --profile outils build
+      - name: Essayer les images
+        run: |
+          docker compose run --rm migration
+          docker compose run --rm migration node dist/demonstration/semer.js
+          docker compose up --detach --no-build --wait
+          npm ci
+          ADRESSE=http://localhost:8080 npm test -w essais
+      - name: Chercher les failles connues
+        run: |
+          docker save "$REGISTRE/centre-api:$VERSION" --output api.tar
+          docker save "$REGISTRE/centre-interface:$VERSION" --output web.tar
+          analyser() {
+            docker run --rm --volume "$PWD:/images:ro" "$TRIVY" image \
+              --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed "$@"
+          }
+          analyser --input /images/web.tar
+          analyser --input /images/api.tar --exit-code 1
+        env:
+          TRIVY: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+      - name: Publier
+        if: github.event_name == 'push'
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          echo "$JETON" |
+            docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker compose --profile outils push migration api interface
+
+  deploiement:
+    if: github.event_name == 'push'
+    needs: images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Approbation, secrets et variables se règlent dans cet environnement.
+    environment: production
+    concurrency: { group: production, cancel-in-progress: false }
+    env:
+      CIBLE: ${{ vars.CIBLE_SSH }}
+      VERSION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Préparer la connexion SSH
+        env:
+          CLE_SSH: ${{ secrets.CLE_SSH }}
+          HOTES_CONNUS: ${{ secrets.HOTES_CONNUS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$CLE_SSH" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$HOTES_CONNUS" > ~/.ssh/known_hosts
+      - name: Copier les fichiers d'exploitation
+        run: |
+          scp -r compose.yaml compose.serveur.yaml exploitation "$CIBLE:centre/"
+      - name: Déployer
+        run: |
+          # VERSION vient de la chaîne, pas du serveur.
+          # shellcheck disable=SC2029
+          ssh "$CIBLE" "centre/exploitation/deployer.sh $VERSION"

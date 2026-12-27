@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+
+  > div {
+    padding: 1rem;
+    border: 1px solid #7b8794;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 2rem;
+  }
+}
+
+.panneaux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+}
+
+.defilement {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-block-end: 1px solid #7b8794;
+  text-align: start;
+}
+
+@media (width >= 60rem) {
+  .panneaux {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}

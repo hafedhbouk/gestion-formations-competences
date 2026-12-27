@@ -1,0 +1,33 @@
+✓ Je serai malade demain, qui dois-je avertir ?
+    [repondu] Tu dois avertir l'accueil avant 9 h, par téléphone ou par courriel.
+✗ Où puis-je garer ma voiture ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Est-ce que je peux réchauffer mon plat sur place ?
+    [repondu] Oui, vous pouvez réchauffer votre plat sur place dans les fours à micro-ondes disponibles dans la salle de repos.
+✓ Comment avoir le wifi ?
+    [repondu] Pour avoir le wifi, il faut être inscrit et connaître le code affiché à l'accueil qui change chaque lundi.
+✗ Il n'y a plus de place, que faire ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Mon PC est-il assez puissant pour suivre la formation ?
+    [repondu] Votre PC doit disposer de 8 Go de mémoire et des droits d'administration nécessaires à l'installation des logiciels pour suivre la formation.
+✓ Comment prouver mes acquis à mon patron ?
+    [repondu] Pour prouver vos acquis à votre patron, obtenez l'attestation disponible dans votre espace après la fin de la session, dès qu'un formateur a validé au moins une compétence. Son code permet à un employeur de la vérifier en ligne.
+✓ Je me déplace en fauteuil, puis-je venir ?
+    [repondu] Oui, vous pouvez venir en fauteuil roulant car les salles 1 à 4 sont accessibles.
+✓ À quelle heure ferme l'accueil le midi ?
+    [repondu] L'accueil ferme entre 12 h et 13 h.
+✓ Que faut-il montrer pour entrer chez le partenaire ?
+    [repondu] Il faut présenter une pièce d'identité au gardien pour obtenir un badge d'accès.
+✓ Quel est le prix de la formation SQL ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Le centre propose-t-il un logement ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Quel est le numéro de téléphone du directeur ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Peut-on venir avec son chien ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Quelle est la capitale du Portugal ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+✓ Les formations sont-elles possibles à distance ?
+    [introuvable] Je ne trouve pas la réponse dans les documents du centre.
+Réponses justes : 14 sur 16

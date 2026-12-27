@@ -1,0 +1,28 @@
+{
+  "name": "api-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/demarrer.ts",
+    "dev": "node --watch src/demarrer.ts",
+    "types": "tsc",
+    "analyse": "oxlint --type-aware --deny-warnings src",
+    "forme": "prettier --write src",
+    "forme:controle": "prettier --check src",
+    "test": "vitest run",
+    "controle": "npm run types && npm run analyse && npm run forme:controle && npm test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

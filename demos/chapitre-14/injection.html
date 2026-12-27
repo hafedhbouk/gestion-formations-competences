@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Texte ou HTML ?</title>
+</head>
+<body>
+  <h1>Texte ou HTML ?</h1>
+  <p id="html"></p>
+  <p id="texte"></p>
+  <p id="alerte">Aucun code étranger exécuté.</p>
+  <script>
+    const titre = `SQL <img src="x" onerror="
+      document.querySelector('#alerte').textContent = 'Code exécuté !'">`;
+
+    document.querySelector('#html').innerHTML = titre;
+    document.querySelector('#texte').textContent = titre;
+  </script>
+</body>
+</html>

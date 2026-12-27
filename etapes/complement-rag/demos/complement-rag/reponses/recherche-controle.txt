@@ -1,0 +1,19 @@
+0.353  rang 1  Mon bus a eu du retard, puis-je entrer en cours ?
+0.270  rang 1  J'ai fait tomber le portable du centre, que dois-je faire ?
+0.277  rang 1  Par où sortir en cas de feu ?
+0.331  rang absent  Ma fille doit pouvoir me joindre pendant le cours, est-ce permis ?
+0.321  rang 1  Jusqu'à quand puis-je me désister ?
+0.307  rang 1  Je débute, comment savoir si ce cours est pour moi ?
+0.326  rang 1  Combien de caractères pour le mot de passe ?
+0.229  rang 1  Puis-je m'inscrire à une session déjà commencée ?
+0.184  rang 1  Combien coûte le repas chez le partenaire ?
+0.238  rang 1  Peut-on discuter dans le couloir chez le partenaire ?
+0.415  sans  Peut-on payer en plusieurs fois ?
+0.396  sans  Y a-t-il une crèche pour les enfants ?
+0.269  sans  Quel est l'âge minimum pour s'inscrire ?
+0.533  sans  Qui a gagné la dernière Coupe du monde ?
+0.170  sans  Le centre ouvre-t-il le samedi pour réviser ?
+0.373  sans  Combien sont remboursés les trajets par jour ?
+Premier : 9 sur 10
+Parmi quatre : 9 sur 10
+Arrêtées par le seuil : 1 sur 6

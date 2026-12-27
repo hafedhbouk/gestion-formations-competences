@@ -1,0 +1,535 @@
+[
+  {
+    "id": "table.attestation",
+    "label": "Create table \"attestation\"",
+    "summary": "Creates table \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"attestation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": ["\"public\".\"attestation\""],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"attestation\"",
+        "sql": "CREATE TABLE \"public\".\"attestation\" (\n  \"apprenant_id\" text NOT NULL,\n  \"code\" text NOT NULL,\n  \"debut\" date NOT NULL,\n  \"emise_le\" date NOT NULL,\n  \"fin\" date NOT NULL,\n  \"formation\" text NOT NULL,\n  \"nom\" text NOT NULL,\n  \"session_id\" text NOT NULL,\n  PRIMARY KEY (\"code\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"attestation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": ["\"public\".\"attestation\"", "r", "p"],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"attestation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ligne_attestation",
+    "label": "Create table \"ligne_attestation\"",
+    "summary": "Creates table \"ligne_attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ligne_attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ligne_attestation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": ["\"public\".\"ligne_attestation\""],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ligne_attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ligne_attestation\"",
+        "sql": "CREATE TABLE \"public\".\"ligne_attestation\" (\n  \"code\" text NOT NULL,\n  \"competence_id\" text NOT NULL,\n  \"formateur\" text NOT NULL,\n  \"libelle\" text NOT NULL,\n  \"validee_le\" date NOT NULL,\n  PRIMARY KEY (\"code\", \"competence_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ligne_attestation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": ["\"public\".\"ligne_attestation\"", "r", "p"],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ligne_attestation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.attestation.attestation_apprenant_id_idx_9c01fe8c",
+    "label": "Create index \"attestation_apprenant_id_idx_9c01fe8c\" on \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "attestation_apprenant_id_idx_9c01fe8c",
+        "table": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"attestation_apprenant_id_idx_9c01fe8c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": ["\"public\".\"attestation_apprenant_id_idx_9c01fe8c\""],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"attestation_apprenant_id_idx_9c01fe8c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"attestation_apprenant_id_idx_9c01fe8c\"",
+        "sql": "CREATE INDEX \"attestation_apprenant_id_idx_9c01fe8c\" ON \"public\".\"attestation\" (\"apprenant_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"attestation_apprenant_id_idx_9c01fe8c\" exists on \"attestation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"attestation_apprenant_id_idx_9c01fe8c\"",
+          "i",
+          "I",
+          "\"public\".\"attestation\"",
+          "btree",
+          "[\"apprenant_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.attestation.attestation_session_id_apprenant_id_idx_02ca4541",
+    "label": "Create index \"attestation_session_id_apprenant_id_idx_02ca4541\" on \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "attestation_session_id_apprenant_id_idx_02ca4541",
+        "table": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"attestation_session_id_apprenant_id_idx_02ca4541\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"attestation_session_id_apprenant_id_idx_02ca4541\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"attestation_session_id_apprenant_id_idx_02ca4541\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"attestation_session_id_apprenant_id_idx_02ca4541\"",
+        "sql": "CREATE INDEX \"attestation_session_id_apprenant_id_idx_02ca4541\" ON \"public\".\"attestation\" (\"session_id\", \"apprenant_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"attestation_session_id_apprenant_id_idx_02ca4541\" exists on \"attestation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"attestation_session_id_apprenant_id_idx_02ca4541\"",
+          "i",
+          "I",
+          "\"public\".\"attestation\"",
+          "btree",
+          "[\"session_id\",\"apprenant_id\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.attestation.attestation_session_id_idx_00ba47bf",
+    "label": "Create index \"attestation_session_id_idx_00ba47bf\" on \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "attestation_session_id_idx_00ba47bf",
+        "table": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"attestation_session_id_idx_00ba47bf\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": ["\"public\".\"attestation_session_id_idx_00ba47bf\""],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"attestation_session_id_idx_00ba47bf\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"attestation_session_id_idx_00ba47bf\"",
+        "sql": "CREATE INDEX \"attestation_session_id_idx_00ba47bf\" ON \"public\".\"attestation\" (\"session_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"attestation_session_id_idx_00ba47bf\" exists on \"attestation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"attestation_session_id_idx_00ba47bf\"",
+          "i",
+          "I",
+          "\"public\".\"attestation\"",
+          "btree",
+          "[\"session_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ligne_attestation.ligne_attestation_code_idx_8e43b86b",
+    "label": "Create index \"ligne_attestation_code_idx_8e43b86b\" on \"ligne_attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ligne_attestation_code_idx_8e43b86b",
+        "table": "ligne_attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ligne_attestation_code_idx_8e43b86b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": ["\"public\".\"ligne_attestation_code_idx_8e43b86b\""],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ligne_attestation_code_idx_8e43b86b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ligne_attestation_code_idx_8e43b86b\"",
+        "sql": "CREATE INDEX \"ligne_attestation_code_idx_8e43b86b\" ON \"public\".\"ligne_attestation\" (\"code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ligne_attestation_code_idx_8e43b86b\" exists on \"ligne_attestation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ligne_attestation_code_idx_8e43b86b\"",
+          "i",
+          "I",
+          "\"public\".\"ligne_attestation\"",
+          "btree",
+          "[\"code\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ligne_attestation.ligne_attestation_competence_id_idx_22ac137e",
+    "label": "Create index \"ligne_attestation_competence_id_idx_22ac137e\" on \"ligne_attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ligne_attestation_competence_id_idx_22ac137e",
+        "table": "ligne_attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ligne_attestation_competence_id_idx_22ac137e\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ligne_attestation_competence_id_idx_22ac137e\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ligne_attestation_competence_id_idx_22ac137e\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ligne_attestation_competence_id_idx_22ac137e\"",
+        "sql": "CREATE INDEX \"ligne_attestation_competence_id_idx_22ac137e\" ON \"public\".\"ligne_attestation\" (\"competence_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ligne_attestation_competence_id_idx_22ac137e\" exists on \"ligne_attestation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ligne_attestation_competence_id_idx_22ac137e\"",
+          "i",
+          "I",
+          "\"public\".\"ligne_attestation\"",
+          "btree",
+          "[\"competence_id\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.attestation.attestation_apprenant_id_fkey",
+    "label": "Add foreign key \"attestation_apprenant_id_fkey\" on \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "attestation_apprenant_id_fkey",
+        "table": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"attestation_apprenant_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attestation_apprenant_id_fkey",
+          "public",
+          "\"public\".\"attestation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"attestation_apprenant_id_fkey\" on \"attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"attestation_apprenant_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"attestation\"\nADD CONSTRAINT \"attestation_apprenant_id_fkey\"\nFOREIGN KEY (\"apprenant_id\")\nREFERENCES \"public\".\"utilisateur\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"attestation_apprenant_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "attestation_apprenant_id_fkey",
+          "public",
+          "\"public\".\"attestation\"",
+          "f",
+          "[\"apprenant_id\"]",
+          "\"public\".\"utilisateur\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.attestation.attestation_session_id_fkey",
+    "label": "Add foreign key \"attestation_session_id_fkey\" on \"attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "attestation_session_id_fkey",
+        "table": "attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"attestation_session_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "attestation_session_id_fkey",
+          "public",
+          "\"public\".\"attestation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"attestation_session_id_fkey\" on \"attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"attestation_session_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"attestation\"\nADD CONSTRAINT \"attestation_session_id_fkey\"\nFOREIGN KEY (\"session_id\")\nREFERENCES \"public\".\"session\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"attestation_session_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "attestation_session_id_fkey",
+          "public",
+          "\"public\".\"attestation\"",
+          "f",
+          "[\"session_id\"]",
+          "\"public\".\"session\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ligne_attestation.ligne_attestation_code_fkey",
+    "label": "Add foreign key \"ligne_attestation_code_fkey\" on \"ligne_attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ligne_attestation_code_fkey",
+        "table": "ligne_attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ligne_attestation_code_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ligne_attestation_code_fkey",
+          "public",
+          "\"public\".\"ligne_attestation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ligne_attestation_code_fkey\" on \"ligne_attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ligne_attestation_code_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ligne_attestation\"\nADD CONSTRAINT \"ligne_attestation_code_fkey\"\nFOREIGN KEY (\"code\")\nREFERENCES \"public\".\"attestation\" (\"code\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ligne_attestation_code_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ligne_attestation_code_fkey",
+          "public",
+          "\"public\".\"ligne_attestation\"",
+          "f",
+          "[\"code\"]",
+          "\"public\".\"attestation\"",
+          "[\"code\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ligne_attestation.ligne_attestation_competence_id_fkey",
+    "label": "Add foreign key \"ligne_attestation_competence_id_fkey\" on \"ligne_attestation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ligne_attestation_competence_id_fkey",
+        "table": "ligne_attestation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ligne_attestation_competence_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ligne_attestation_competence_id_fkey",
+          "public",
+          "\"public\".\"ligne_attestation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ligne_attestation_competence_id_fkey\" on \"ligne_attestation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ligne_attestation_competence_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ligne_attestation\"\nADD CONSTRAINT \"ligne_attestation_competence_id_fkey\"\nFOREIGN KEY (\"competence_id\")\nREFERENCES \"public\".\"competence\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ligne_attestation_competence_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ligne_attestation_competence_id_fkey",
+          "public",
+          "\"public\".\"ligne_attestation\"",
+          "f",
+          "[\"competence_id\"]",
+          "\"public\".\"competence\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

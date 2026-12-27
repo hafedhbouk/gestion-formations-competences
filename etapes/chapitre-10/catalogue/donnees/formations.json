@@ -1,0 +1,54 @@
+[
+  {
+    "id": "f1",
+    "titre": "Analyser des données avec SQL",
+    "domaine": "données",
+    "heures": 14,
+    "sessions": [
+      { "id": "s2", "debut": "2027-03-15", "capacite": 12, "inscrits": 12 },
+      { "id": "s3", "debut": "2027-04-12", "capacite": 12, "inscrits": 7 },
+      { "id": "s4", "debut": "2027-06-07", "capacite": 12, "inscrits": 0 }
+    ]
+  },
+  {
+    "id": "f2",
+    "titre": "Construire une API avec NestJS",
+    "domaine": "développement",
+    "heures": 21,
+    "sessions": []
+  },
+  {
+    "id": "f3",
+    "titre": "Créer une interface avec React",
+    "domaine": "développement",
+    "heures": 21,
+    "sessions": [
+      { "id": "s6", "debut": "2027-05-24", "capacite": 10, "inscrits": 4 }
+    ]
+  },
+  {
+    "id": "f4",
+    "titre": "Versionner un projet avec Git",
+    "domaine": "développement",
+    "heures": 7,
+    "sessions": [
+      { "id": "s5", "debut": "2027-05-03", "capacite": 12, "inscrits": 12 }
+    ]
+  },
+  {
+    "id": "f5",
+    "titre": "Rendre un site accessible",
+    "domaine": "conception",
+    "heures": 14,
+    "sessions": [
+      { "id": "s7", "debut": "2027-04-05", "capacite": 8, "inscrits": 6 }
+    ]
+  },
+  {
+    "id": "f6",
+    "titre": "Représenter des données",
+    "domaine": "données",
+    "heures": 7,
+    "sessions": []
+  }
+]

@@ -1,0 +1,106 @@
+
+8101493  11:11:41  Specifie les attestations (US12)
+
+ AGENTS.md                  |  2 +-
+ docs/cahier-des-charges.md | 50 ++++++++++++++++++++++++++++++++++++++++++++
+ docs/ressources-api.md     |  2 ++
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+
+bb4e51f  11:11:42  Ecrit les controles des attestations avant le code
+
+ api/test/base/attestations.base-spec.ts | 144 ++++++++++++++++++++++++++++++
+ api/test/base/droits.base-spec.ts       |   1 +
+ 2 files changed, 145 insertions(+)
+
+9fd17e7  11:12:29  Corrige un controle qui reussissait sans code
+
+ api/test/base/attestations.base-spec.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+f9b51b4  11:13:05  Ajoute le contrat et les tables des attestations
+
+ .../app/20261226T2157_creation/migration.json     |    2 +-
+ .../app/20261226T2157_creation/migration.ts       |  150 +-
+ .../app/20261226T2157_creation/ops.json           |  100 +-
+ .../app/20261226T2159_titre_unique/migration.json |    2 +-
+ .../app/20261226T2159_titre_unique/ops.json       |    8 +-
+ .../app/20261226T2319_comptes/migration.json      |    2 +-
+ .../app/20261226T2319_comptes/migration.ts        |   54 +-
+ api/migrations/app/20261226T2319_comptes/ops.json |   26 +-
+ .../20261227T0930_liste_attente/migration.json    |    2 +-
+ .../app/20261227T0930_liste_attente/ops.json      |   14 +-
+ .../app/20261227T1112_attestations/migration.json |    8 +
+ .../app/20261227T1112_attestations/migration.ts   |  168 ++
+ .../app/20261227T1112_attestations/ops.json       |  535 ++++
+ .../contract.d.ts                                 | 2218 +++++++++++++++-
+ .../contract.json                                 | 1248 ++++++++-
+ .../contract.d.ts                                 | 2220 +++++++++++++++-
+ .../contract.json                                 | 1252 ++++++++-
+ .../contract.d.ts                                 | 1958 +++++++++++++-
+ .../contract.json                                 | 1043 +++++++-
+ .../contract.d.ts                                 | 1958 +++++++++++++-
+ .../contract.json                                 | 1043 +++++++-
+ .../contract.d.ts                                 | 2659 +++++++++++++++++++
+ .../contract.json                                 | 1568 +++++++++++
+ api/src/commun/filtre-erreurs.ts                  |    2 +
+ api/src/prisma/contract.d.ts                      |  446 +++-
+ api/src/prisma/contract.json                      |  436 ++-
+ api/src/prisma/contract.prisma                    |   34 +
+ contrats/src/attestation.ts                       |   32 +
+ contrats/src/erreur.ts                            |    2 +
+ 29 files changed, 19021 insertions(+), 169 deletions(-)
+
+722f85c  11:13:16  Delivre et verifie les attestations (premiere version)
+
+ api/src/app.module.ts                           |   2 +
+ api/src/attestations/attestations.controller.ts |  40 +++++++
+ api/src/attestations/attestations.module.ts     |   9 ++
+ api/src/attestations/attestations.service.ts    | 123 ++++++++++++++++++++++
+ api/src/attestations/code.spec.ts               |  18 ++++
+ api/src/attestations/code.ts                    |   9 ++
+ 6 files changed, 201 insertions(+)
+
+d008635  11:13:34  Fournit l'horloge au module des attestations
+
+ api/src/attestations/attestations.module.ts | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+8995551  11:15:20  Renforce le controle de simultaneite et decrit les deux routes
+
+ api/test/base/attestations.base-spec.ts | 15 +++++++++++++++
+ api/test/documentation.e2e-spec.ts      |  2 ++
+ 2 files changed, 17 insertions(+)
+
+2c3ae52  11:16:25  Ajoute les pages des attestations et leur parcours
+
+ api/migrations/app/refs/db.json                   |  2 +-
+ essais/accessibilite.spec.ts                      | 16 +---
+ essais/attestation.spec.ts                        | 37 ++++++++++
+ essais/outils.ts                                  | 14 ++++
+ interface/outils/verifier-dependances.ts          |  9 ++-
+ interface/src/App.tsx                             |  4 +
+ interface/src/attestations/BoutonAttestation.tsx  | 34 +++++++++
+ .../src/attestations/DocumentAttestation.tsx      | 32 ++++++++
+ interface/src/attestations/requetes.ts            | 33 +++++++++
+ interface/src/disposition/EnTete.tsx              |  2 +-
+ interface/src/disposition/Gabarit.tsx             |  9 ++-
+ interface/src/inscriptions/CarteInscription.tsx   |  6 +-
+ interface/src/pages/PageAttestation.test.tsx      | 82 +++++++++++++++++++++
+ interface/src/pages/PageAttestation.tsx           | 41 +++++++++++
+ interface/src/pages/PageVerification.tsx          | 35 +++++++++
+ 15 files changed, 335 insertions(+), 21 deletions(-)
+
+b4ce21d  11:17:37  Protege le code des attestations et tient la documentation a jour
+
+ api/README.md                                   | 6 +++---
+ api/src/attestations/attestations.controller.ts | 4 +++-
+ api/test/base/attestations.base-spec.ts         | 4 +++-
+ docs/conditions-de-livraison.md                 | 7 ++++---
+ interface/Caddyfile                             | 7 ++++++-
+ 5 files changed, 19 insertions(+), 9 deletions(-)
+
+9d76360  11:18:49  Range la liste des operations et eprouve les controles
+
+ api/test/documentation.e2e-spec.ts          |  2 +-
+ corriges/chapitre-35/exercice-2/eprouver.ts | 34 +++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+), 1 deletion(-)

@@ -1,0 +1,14 @@
+{
+  "name": "essais",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

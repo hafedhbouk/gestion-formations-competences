@@ -1,0 +1,6 @@
+@import "tailwindcss" source(".");
+
+@utility grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}

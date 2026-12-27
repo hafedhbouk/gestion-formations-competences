@@ -1,0 +1,8 @@
+# Lu automatiquement sur votre poste. À ne pas copier sur un serveur.
+services:
+  migration:
+    build: { context: ., dockerfile: api/Dockerfile, target: migration }
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+  interface:
+    build: { context: ., dockerfile: interface/Dockerfile }

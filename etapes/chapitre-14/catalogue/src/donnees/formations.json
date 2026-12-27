@@ -1,0 +1,38 @@
+[
+  {
+    "id": "f1",
+    "titre": "Analyser des données avec SQL",
+    "domaine": "donnees",
+    "dureeHeures": 14
+  },
+  {
+    "id": "f2",
+    "titre": "Construire une API avec NestJS",
+    "domaine": "developpement",
+    "dureeHeures": 21
+  },
+  {
+    "id": "f3",
+    "titre": "Créer une interface avec React",
+    "domaine": "developpement",
+    "dureeHeures": 21
+  },
+  {
+    "id": "f4",
+    "titre": "Versionner un projet avec Git",
+    "domaine": "developpement",
+    "dureeHeures": 7
+  },
+  {
+    "id": "f5",
+    "titre": "Rendre un site accessible",
+    "domaine": "conception",
+    "dureeHeures": 14
+  },
+  {
+    "id": "f6",
+    "titre": "Représenter des données",
+    "domaine": "donnees",
+    "dureeHeures": 7
+  }
+]
